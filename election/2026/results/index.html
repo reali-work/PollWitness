@@ -316,7 +316,16 @@ a.brand{text-decoration:none;color:inherit}
 .tenets>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;box-shadow:var(--shadow)}
 .tenets h3{margin:16px 0 8px;font-size:18px}.tenets p{margin:0;font-size:16px;color:var(--ink2)}
 .ti{display:grid;place-items:center;width:58px;height:58px;border-radius:14px;background:var(--g-cool);border:1px solid #E3DFD5}
-.esw{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:16px 0 4px;margin-bottom:8px}.esw::-webkit-scrollbar{display:none}.esw .chip{flex:none;display:inline-flex;align-items:center;text-decoration:none;font-size:14px}.esw .chip[aria-current=page]{background:var(--hi);border-color:var(--hi);color:var(--hi-ink);font-weight:700}
+.enav{margin:0 calc(50% - 50vw);padding:0 calc(50vw - 50%);background:var(--rice);border-bottom:1px solid var(--line)}.hero:has(+.enav){margin-bottom:0}.enav+*{margin-top:0}
+.esw{display:flex;gap:24px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0;margin:0}.esw::-webkit-scrollbar{display:none}
+.esw .chip{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:14px;font-weight:500;color:var(--ink3);text-decoration:none}.esw .chip:hover{color:var(--ink);background:none}
+.esw .chip[aria-current=page]{color:var(--ink);font-weight:700;background:none;box-shadow:inset 0 -4px 0 var(--hi)}
+.enav.has-sub .esw{border-bottom:1px solid var(--rice-line)}
+.enav .esub{margin:0;padding-top:12px}.enav .esub .seg{display:flex;gap:4px;border:0;padding:0;background:none;border-radius:0;margin-bottom:-1px}
+.enav .esub .seg button{min-height:48px;padding:0 20px;border:1px solid transparent;border-bottom:0;border-radius:14px 14px 0 0;background:none;color:var(--ink2);font-size:14px;font-weight:500}
+.enav .esub .seg button:hover{color:var(--ink);background:#ffffff80}
+.enav .esub .seg button[aria-pressed=true]{background:#fff;border-color:var(--line);color:var(--ink);font-weight:700;box-shadow:inset 0 4px 0 var(--hi)}
+.enav .pillbg{display:none}.enav .esub .seg button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .esst{display:inline-block;margin-left:8px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:#e3f6ec;color:#0f7a42;vertical-align:1px}.esst.done{background:#e6e9ee;color:var(--ink2)}.esst.lock{background:#fff4d6;color:#8a5a00}
 .eskv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:12px}.eskv div{display:flex;flex-direction:column;gap:2px}.eskv span{font-size:12px;color:var(--ink3)}.eskv b{font-size:20px;font-weight:600}
 .esdoors .door h3{font-size:22px}
@@ -801,7 +810,7 @@ tr.er.on{background:#fff7d6}
 #ebody[data-sub=polls] #accband{display:none}
 #ebody[data-sub=audit] #accband{margin-top:0}
 #ebody[data-sub=audit] .hero .pre,#ebody[data-sub=polls] .hero .aud{display:none}
-@media(max-width:640px){.esub .seg{display:flex}.esub .seg button{flex:1;padding:0 8px}.esubt{display:block;margin:0;padding:0;background:none!important;font-weight:500}.esub .seg button:has(.esubt:not([hidden])){line-height:1.2;padding-block:4px}}
+@media(max-width:640px){.esw{gap:20px}.esub .seg{display:flex}.esub .seg button{flex:1;padding:0 8px}.enav .esub .seg button{padding:0 6px;font-size:13px}.esubt{display:block;margin:0;padding:0;background:none!important;font-weight:500}.esub .seg button:has(.esubt:not([hidden])){line-height:1.2;padding-block:4px}}
 
 /* 下載圖片／CSV（2026/11/24） */
 .xhd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 16px;flex-wrap:wrap;margin:0 0 12px}.xhd>.legend,.xhd>p{margin:0!important;flex:1 1 280px}
@@ -1091,7 +1100,7 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
 
 <!-- 選舉 -->
 <section data-view="election" class="on">
-  <nav class="esw" id="esw" aria-label="選擇選舉"></nav>
+  <div class="enav" id="enav"><nav class="esw" id="esw" aria-label="選擇選舉"></nav></div>
   <div id="ehub" hidden></div>
   <div id="e28" hidden></div>
   <div id="elock"></div>
@@ -1322,7 +1331,7 @@ function morph(box,fn){if(!box){fn();return}
 const pillMem=new Map();
 function pillKey(c){const a=c.parentElement&&c.parentElement.closest('[id]');return (c.id||'')+'|'+(a?a.id:'')+'|'+c.className.replace(/\s*haspill/,'')+'|'+[...c.parentElement.children].indexOf(c)}
 function syncPills(){
- document.querySelectorAll('.chip[aria-pressed],.chip[aria-selected],.seg>button[aria-pressed]').forEach(b=>{const c=b.parentElement;if(c.dataset.pillDone===String(syncPills.n))return;c.dataset.pillDone=syncPills.n;
+ document.querySelectorAll('.chip[aria-pressed],.chip[aria-selected],.seg>button[aria-pressed]').forEach(b=>{const c=b.parentElement;if(c.closest('.enav'))return;if(c.dataset.pillDone===String(syncPills.n))return;c.dataset.pillDone=syncPills.n;
   const sel=[...c.children].find(x=>x.getAttribute('aria-pressed')==='true'||x.getAttribute('aria-selected')==='true');
   let p=[...c.children].find(x=>x.classList&&x.classList.contains('pillbg'));
   if(!sel||!c.offsetParent){if(p)p.style.opacity=0;return}
@@ -1894,7 +1903,13 @@ function renderE28(){
  $('#e28').innerHTML=`<div class="hero"><p class="eyebrow2">選舉民調・${x.kind}</p><h1>${x.h1[0]}</h1><p class="lede">${x.lede}</p>${defs}</div>
  <div class="band"><h2>收錄後，這一頁會有</h2><div class="empty eswill"><p><b>目前還沒有收錄的公開民調。</b>出現第一份符合收錄原則的民調（追得到原始出處、載明調查日期與方法）後就會放上來。</p><ul>${x.will.map(w=>`<li>${w}</li>`).join('')}</ul></div></div>${seats}`;
 }
-function setEView(v){eview=v;$('#ehub').hidden=v!=='hub';$('#e28').hidden=!E28[v];renderESw();if(v==='hub')renderEHub();if(E28[v])renderE28();renderLock();if(v==='2026'){renderRace()}}
+/* 選舉頁導覽放在標題下方：第一排場次文字分頁，第二排（2026）子頁資料夾標籤；標題上方不放按鈕 */
+function placeENav(){const nav=$('#enav');if(!nav)return;const sub=document.querySelector('.esub');
+ const box=eview==='hub'?$('#ehub'):E28[eview]?$('#e28'):$('#ebody');const open=box&&!box.hidden;const hero=open?box.querySelector('.hero'):null;
+ if(hero){hero.after(nav)}else{const sec=document.querySelector('section[data-view=election]');sec.prepend(nav)}
+ if(sub){if(eview==='2026'&&open){nav.appendChild(sub);sub.hidden=false}else{sub.hidden=true}}
+ nav.classList.toggle('has-sub',!!(sub&&!sub.hidden))}
+function setEView(v){eview=v;$('#ehub').hidden=v!=='hub';$('#e28').hidden=!E28[v];renderESw();if(v==='hub')renderEHub();if(E28[v])renderE28();renderLock();if(v==='2026'){renderRace()}placeENav()}
 function renderLock(){
  eTitle();
  if(eview!=='2026'){$('#ebody').hidden=true;$('#elock').innerHTML='';return}
@@ -2551,6 +2566,7 @@ renderTrust();
 
 /* ---------- 更新與更正紀錄 ---------- */
 const LOG=[
+ {d:'2026/11/29',k:'網站',t:'選舉民調',x:'選舉頁的切換按鈕移到標題下方：第一排是場次（文字分頁，選中的加黃線），第二排是 2026 九合一的三個子頁（資料夾標籤，選中的和內容連在一起）；標題上方不再放按鈕。'},
  {d:'2026/11/29',k:'網站',t:'選舉民調',x:'開票結果的縣市長版圖改成台灣地圖，可切換 2026、2022、2018、2014 四屆，黃框標出和上屆比換黨執政的縣市；滑過縣市看當選人；當選人方格、其餘 16 縣市與換黨清單改依北、中、南、東、離島分區排列，點一下跳到該縣市的開票數字。22 縣市當選人方格保留在地圖下方。'},
  {d:'2026/11/29',k:'補齊',t:'選舉民調',x:'開票結果更新為中選會 11/29 00:21 資料：22 縣市長全部開票完成並有當選標示（新竹縣補上最終數字）；縣市議員席次改依中選會當選標示加總（屏東、台東、雲林與先前推算不同），並加上 2014–2026 歷屆席次變化圖；選後檢驗的台北、新北、高雄改為開票完成，台北、新北、高雄、桃園等得票率更新為最終數字。'},
  {d:'2026/11/28',k:'網站',t:'選舉民調',x:'2026 九合一新增「開票結果」子頁：22 縣市長得票最高者、和 2022 比換黨執政的縣市、六都開票卡片、其餘 16 縣市對照表，以及縣市議員各黨席次與六都議會是否過半（依中選會計票網站，11/28 23:34–23:40；議員席次為本站依開票數推算，非中選會公告）。'},
@@ -2942,7 +2958,7 @@ function renderRes(){const box=$('#resband');if(!box)return;const E=ELEC26,M=E.m
  const cnt=(arr,f)=>{const o={};arr.forEach(x=>{const k=f(x);o[k]=(o[k]||0)+1});return o};
  const now=cnt(M,m=>m.w[1]),was=cnt(M,m=>m.y22[1]),nD=M.filter(done).length,nC=M.filter(m=>chg(m)[0]==='chg').length,pend=M.filter(m=>!done(m));
  const keys=[...new Set([...Object.keys(now),...Object.keys(was)])].sort((a,b)=>(now[b]||0)-(now[a]||0)||(was[b]||0)-(was[a]||0));
- $('#resh1').innerHTML=`<span class="nw">22 縣市長：</span><wbr><span class="nw">${keys.filter(k=>now[k]).map(k=>`${pn(k)} ${now[k]}`).join('、')}</span>`;
+ $('#resh1').innerHTML=`<span class="nw">22 縣市長：</span><wbr>${keys.filter(k=>now[k]).map((k,i,A)=>`<span class="nw">${pn(k)} ${now[k]}${i<A.length-1?'、':''}</span>`).join('<wbr>')}`;
  $('#reslede').innerHTML=`和 2022 比，<b>${nC} 個縣市換黨執政</b>。數字與當選標示來自${E.src}（${E.upd}）；正式當選名單以中選會公告為準。`;
  const tag=m=>{const [c,t]=chg(m);return `<span class="rtag ${c}">${t}</span>`},prog=m=>done(m)?`<span class="rtag done">開票完成</span>`:`<span class="rtag prog">開票中 ${m.st[0]}／${m.st[1]} 所</span>`;
  const six=M.filter(m=>m.id),rest=M.filter(m=>!m.id);
@@ -3135,7 +3151,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-xpng
  b.setAttribute('aria-busy','true');try{const [c,t,sub,name,leg,src]=XPNG[k]();await exportChartPNG(c,t,sub,`民意目擊者_${name}_${xstamp()}.png`,leg,src)}catch(err){console.error(err);const t=b.querySelector('span');if(t){const o=t.textContent;t.textContent='產生失敗，請再試一次';setTimeout(()=>t.textContent=o,2500)}}finally{b.removeAttribute('aria-busy')}});
 const nt=$('#notice');
 if(inBlackout()){nt.hidden=false;nt.firstElementChild.innerHTML='<b>選舉民調封關中</b>（11/18 00:00 至 11/28 16:00）：選舉區塊自動隱藏，施政滿意度與政黨支持度照常顯示。'}
-renderESw();renderLock();renderRace();route();setNavh();
+renderESw();renderLock();renderRace();route();placeENav();setNavh();
 /* 封關自動解除：頁面開著跨過投票截止時，自動重畫選舉、首頁與公告；封關中每分鐘更新倒數 */
 if(inBlackout()){if(XS)setTimeout(()=>location.reload(),BLACKOUT.end-Date.now()+10*60*1000);const unlock=()=>{nt.hidden=true;renderESw();renderLock();renderRace();renderPI();renderHome();route()};
  const ms=BLACKOUT.end-Date.now()+1000;if(ms<2147483647)setTimeout(unlock,ms);
