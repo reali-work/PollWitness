@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pollwitness.reali.work/sitemap.xml
