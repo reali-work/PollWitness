@@ -3,7 +3,7 @@
 
 只編輯專案根目錄的 pollwitness_index.html（母版），執行：
     python pub/build.py
-就會在專案根目錄產出 9 個分頁的 index.html、robots.txt、sitemap.xml。
+就會在專案根目錄產出 10 個分頁的 index.html、robots.txt、sitemap.xml。
 只用 Python 標準函式庫。
 """
 import html, json, os, re, sys
@@ -27,6 +27,9 @@ PAGES = [
     dict(key='election', view='election',
          title=f'選舉民調總覽：2026 九合一與 2028 大選｜{BRAND}',
          desc='2026 九合一六都市長與 2028 總統、立委、不分區政黨票的公開民調整理，依場次切換，各家數字與方法分開呈現。'),
+    dict(key='election/2026/results', view='election', sub='results',
+         title=f'2026 九合一開票結果：22 縣市長版圖與議會席次｜{BRAND}',
+         desc='2026 九合一 22 縣市長得票最高者、和 2022 相比哪些縣市換黨執政，以及縣市議員各黨席次與六都議會是否過半；數字來自中選會計票網站。'),
     dict(key='election/2026/polls', view='election', sub='polls',
          title=f'2026 六都市長選前民調對照｜{BRAND}',
          desc='台北、新北、桃園、台中、台南、高雄六都市長選前公開民調：各家最新一期、兩人差距走勢與全部民調，附調查方法與原始出處。'),
@@ -57,7 +60,7 @@ def href_for(key):
     if key in ('', 'home'):
         return '/'
     if key == 'election/2026':
-        return '/election/2026/polls/'
+        return '/election/2026/results/'
     if key in [p['key'] for p in PAGES]:
         return path_of(key)
     if key.startswith('election/'):

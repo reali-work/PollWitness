@@ -659,6 +659,46 @@ tr.er.on{background:#fff7d6}
 
 .eo.deb thead th:first-child{width:24%}.eo.deb th.dt{width:13%}.eo.deb th.vsh{width:38%}.eo.deb th.gh{width:19%}.eo.deb th.x{width:6%}
 .et tr.dg th{text-align:left;background:var(--sand);color:var(--ink);font-size:14px;font-weight:700;padding:8px 12px}.et tr.dg th .meta{font-weight:400;margin-left:8px}
+
+/* 2026 開票結果 */
+#ebody[data-sub=results]>:is(.band:not(#resband),.estick){display:none}#ebody:not([data-sub=results]) #resband{display:none}
+#ebody[data-sub=results] .hero :is(.pre,.aud){display:none}#ebody:not([data-sub=results]) .hero .res{display:none}
+.rsum{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 32px;margin:0 0 8px}.rsum .rk{display:flex;flex-direction:column;gap:4px}.rsum .rk b{font-size:44px;font-weight:600;line-height:1}.rsum .rk span{font-size:13px;color:var(--ink3)}
+.rpbar{display:flex;gap:2px;height:16px;margin:8px 0 4px}.rpbar i{display:block;height:100%}.rpbar i:first-child{border-radius:8px 2px 2px 8px}.rpbar i:last-child{border-radius:2px 8px 8px 2px}
+.rnote{font-size:13px;color:var(--ink3);margin:8px 0 0;line-height:1.6}
+.rh{font-size:18px;margin:32px 0 12px}
+.rsix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.rcard .rc1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.rcard .rc1 b{font-size:18px}
+.rcard .rw{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.rcard .rw b{font-size:22px}.rcard .rw .num{font-size:22px;font-weight:600}
+.rcard .rr{font-size:13px;color:var(--ink2)}
+.rtag{display:inline-flex;align-items:center;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;line-height:22px;white-space:nowrap}
+.rtag.chg{background:var(--hi);color:var(--hi-ink)}.rtag.same{background:var(--sand);color:var(--cocoa-t)}.rtag.prog{background:#fff6d3;color:#8a5a00}.rtag.done{background:var(--cocoa-bg);color:var(--ink2)}
+.rcard .rlk{font-size:13px;margin-top:auto;font-weight:500;color:var(--ink3);text-decoration-color:var(--line);text-decoration-thickness:1px}.rcard .rlk:hover{color:var(--ink);text-decoration-color:var(--ink3)}
+.r16{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.r16 table{width:100%;border-collapse:collapse;font-size:14px}.r16 th{font-size:13px;color:var(--ink3);text-align:left;font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line)}.r16 td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}.r16 td.num,.r16 th.num{text-align:right}
+.rdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.rct{width:100%;border-collapse:collapse;font-size:14px}.rct th{font-size:13px;color:var(--ink3);text-align:left;font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}.rct td{padding:10px 6px;border-bottom:1px solid var(--line)}.rct td.num,.rct th.num{text-align:right}
+@media(max-width:860px){.rsix{grid-template-columns:minmax(0,1fr)}.r16{grid-template-columns:minmax(0,1fr)}.r16 table+table thead{display:none}}
+@media(max-width:640px){.rsum .rk b{font-size:32px}.rct .opt{display:none}}
+.rmap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.rtiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.rtile{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 8px 6px;border-radius:8px;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:inset 0 4px 0 var(--pc);box-sizing:border-box}.rtile b{color:var(--pt)}.rtile.open{border:1.5px dashed var(--ink3);box-shadow:none}.rtile small{color:var(--ink3)}
+.rtile small{font-size:12px}.rtile b{font-size:14px;line-height:1.3}
+.rchg{position:absolute;top:-6px;right:-6px;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--hi);color:var(--hi-ink);font-size:12px;font-style:normal;font-weight:700;box-shadow:0 0 0 2px #fff}
+.rpt{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}.rpt th{font-size:13px;color:var(--ink3);text-align:left;font-weight:700;padding:6px;border-bottom:1px solid var(--line)}.rpt td{padding:8px 6px;border-bottom:1px solid var(--line)}.rpt .num{text-align:right}
+.rcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:baseline}.rcn{display:flex;align-items:baseline;gap:6px;min-width:0}.rcn .meta{font-size:12px}.rcv{display:flex;gap:8px;align-items:baseline;justify-content:flex-end}.rcv .num:first-child{font-size:13px;color:var(--ink3)}.rcv b{font-size:16px}
+.rcb{grid-column:1/-1;display:block;height:6px;border-radius:3px;background:#EFE8DE;overflow:hidden}.rcb i{display:block;height:100%;border-radius:3px}
+.r16{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.rduel{padding:12px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.rd1{display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}.rd1 b{font-size:16px}.rd1 .meta{font-size:12px;margin-right:auto}
+.rd2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}.rd2 .meta{font-size:12px}.rd2 .r{text-align:right}
+.rdbar{display:flex;gap:2px;height:12px}.rdbar i{display:block;height:100%}.rdbar i:first-child{border-radius:6px 2px 2px 6px}.rdbar i:last-child{border-radius:2px 6px 6px 2px}.rdbar .ro{background:repeating-linear-gradient(135deg,#d6dae0 0 3px,#eef0f3 3px 6px)}
+.rcou{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;align-items:start}.rmini{display:block;height:4px;margin-top:4px;max-width:160px}.rcou .rpt{margin-top:0}.rcou .rct td{padding:8px 6px}
+@media(max-width:860px){.rcou{grid-template-columns:minmax(0,1fr);gap:24px}}
+.rnat{display:flex;flex-direction:column;gap:8px;max-width:640px;margin-top:12px}.rnr{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:14px}.rnr .rcb{height:12px;border-radius:6px}.rnr .rcb i{border-radius:6px}.rnr b{text-align:right;font-size:16px}
+@media(max-width:860px){.rmap{grid-template-columns:minmax(0,1fr)}.r16{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.rtiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* 選後檢驗 */
 .acck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 24px}.acchl{margin:0 0 16px}.acchl h3{font-size:22px;line-height:1.4;margin:0 0 8px;text-wrap:balance}.acchl ul{margin:0;padding-left:1.2em;font-size:14px;color:var(--ink2);line-height:1.7}.acchl .meta{margin:4px 0 0}.abias{margin-top:4px}.actl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}.actt{font-size:14px;font-weight:700;color:var(--cocoa-t)}.actt .meta{font-weight:400;font-size:13px}
 #accv .ahd{font-size:13px;font-weight:700;color:var(--ink3);padding:12px 0 6px;border-bottom:1px solid var(--line)}#accv .ahd>span:last-child{text-align:right;white-space:nowrap;justify-self:end}#accv .ahd .mob{display:none}#accv .ahm{text-align:center}
@@ -820,7 +860,7 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 window.GA_ON=/(^|\.)github\.io$|(^|\.)reali\.work$/.test(location.hostname);
 if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-0BNVQRPZYX';document.head.appendChild(g);gtag('js',new Date());gtag('config','G-0BNVQRPZYX',{send_page_view:false});}
 </script>
-<script>window.__INIT_ROUTE__="about";window.__TITLES__={"": "民意目擊者 PollWitness｜台灣公開民調整理", "approval": "總統施政滿意度：各家民調走勢｜民意目擊者 PollWitness", "party": "政黨支持度：各家民調走勢｜民意目擊者 PollWitness", "election": "選舉民調總覽：2026 九合一與 2028 大選｜民意目擊者 PollWitness", "election/2026/polls": "2026 六都市長選前民調對照｜民意目擊者 PollWitness", "election/2026/audit": "2026 六都選後開票檢驗：各家民調和開票差多少｜民意目擊者 PollWitness", "issues": "議題民調：國防、兩岸、能源、經濟與社會｜民意目擊者 PollWitness", "sources": "追蹤來源：各家民調機構｜民意目擊者 PollWitness", "about": "揭露聲明與方法｜民意目擊者 PollWitness"};</script>
+<script>window.__INIT_ROUTE__="about";window.__TITLES__={"": "民意目擊者 PollWitness｜台灣公開民調整理", "approval": "總統施政滿意度：各家民調走勢｜民意目擊者 PollWitness", "party": "政黨支持度：各家民調走勢｜民意目擊者 PollWitness", "election": "選舉民調總覽：2026 九合一與 2028 大選｜民意目擊者 PollWitness", "election/2026/results": "2026 九合一開票結果：22 縣市長版圖與議會席次｜民意目擊者 PollWitness", "election/2026/polls": "2026 六都市長選前民調對照｜民意目擊者 PollWitness", "election/2026/audit": "2026 六都選後開票檢驗：各家民調和開票差多少｜民意目擊者 PollWitness", "issues": "議題民調：國防、兩岸、能源、經濟與社會｜民意目擊者 PollWitness", "sources": "追蹤來源：各家民調機構｜民意目擊者 PollWitness", "about": "揭露聲明與方法｜民意目擊者 PollWitness"};</script>
 </head>
 <body>
 <header>
@@ -1047,9 +1087,10 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
   <div id="e28" hidden></div>
   <div id="elock"></div>
   <div id="ebody" hidden data-sub="polls">
-    <div class="esub"><div class="seg" role="group" aria-label="2026 九合一：選擇內容"><button type="button" data-esub="polls" aria-pressed="true">選前民調對照</button><button type="button" data-esub="audit" aria-pressed="false">選後開票檢驗<span class="esubt" id="esubt">11/28 開票後更新</span></button></div></div>
+    <div class="esub"><div class="seg" role="group" aria-label="2026 九合一：選擇內容"><button type="button" data-esub="results" aria-pressed="false">開票結果</button><button type="button" data-esub="polls" aria-pressed="true">選前民調對照</button><button type="button" data-esub="audit" aria-pressed="false">選後開票檢驗<span class="esubt" id="esubt">11/28 開票後更新</span></button></div></div>
     <div class="water" id="ewater">內部預覽：選舉民調封關期間（2026/11/18 00:00 至 11/28 16:00），以下內容<b>不得對外分享、轉傳或截圖發布</b>。</div>
     <div class="hero split th"><div>
+    <p class="eyebrow2 res">開票結果・中選會計票資料</p><h1 class="res" id="resh1">2026 九合一開票結果</h1><p class="lede res" id="reslede"></p>
     <p class="eyebrow2 aud" id="eaeb">選後檢驗・開票後更新</p><h1 class="aud"><span class="nw">各家最後一份民調，</span><wbr><span class="nw">和開票差多少</span></h1><p class="lede aud">每家機構只取投票日前最後公布的一份，和開票結果比「領先幅度」差了幾個百分點。<b>差得少不代表比較好</b>：調查時間離投票日越遠，本來就越可能和結果不同。</p>
     <p class="eyebrow2 pre" id="eeyebrow">選舉民調・六都市長・封關前</p>
     <h1 class="pre" id="etitle"><span class="nw">六都市長：</span><wbr><span class="nw">封關前公開民調對照</span></h1>
@@ -1062,6 +1103,7 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
 <text x="39" y="18" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#1d2127">11 月</text><text x="39" y="64" text-anchor="middle" font-family="Outfit,sans-serif" font-size="32" font-weight="700" fill="#1d2127">28</text></g>
 <path d="M100 120 C 118 128, 104 150, 124 156" fill="none" stroke="#C9C3B6" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>
 <path d="M334 21l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="#fdda5a"/><circle cx="40" cy="190" r="4" fill="#FFE58A"/><path d="M78 212l1.7 4.3 4.3 1.7-4.3 1.7-1.7 4.3-1.7-4.3-4.3-1.7 4.3-1.7z" fill="#C9C3B6"/></svg></div>
+    <div class="band" id="resband"></div>
     <div class="band" id="accband" hidden>
     <div class="acchl" id="acchl"></div>
     <div class="acck" id="acck"></div>
@@ -1827,7 +1869,7 @@ function renderEHub(){
  const st=e26state(),n26=RACES.reduce((a,r)=>a+r.polls.length,0),orgs=new Set(RACES.flatMap(r=>r.polls.map(p=>p.who.replace(/（.*$/,'')))).size;
  const pill=t=>`<span class="esst${t==='已開票'?' done':t==='封關中'?' lock':''}">${t}</span>`;
  const card={
-  '2026':`<a class="door" href="/election/2026/polls/"><span class="dk">2026・六都市長 ${pill(st)}</span><h3>九合一</h3><p class="meta">${st==='已開票'||st==='開票中'?'選前的走勢、各家最新一期、全部民調照常顯示，另加上和開票結果的對照。':st==='封關中'?'依法 11/18 起至 11/28 16:00 投票截止前不得發布選舉民調；投票結束後恢復顯示。':'六都市長的公開民調，依縣市、月份逐份對照。'}</p><div class="eskv"><div><span>收錄民調</span><b class="num">${XS?'封關中':n26+' 份'}</b></div><div><span>投票日</span><b class="num">11/28</b></div></div><span class="go">${st==='封關中'?'看封關說明':'看六都'}</span></a>`,
+  '2026':`<a class="door" href="/election/2026/results/"><span class="dk">2026・六都市長 ${pill(st)}</span><h3>九合一</h3><p class="meta">${st==='已開票'||st==='開票中'?'選前的走勢、各家最新一期、全部民調照常顯示，另加上和開票結果的對照。':st==='封關中'?'依法 11/18 起至 11/28 16:00 投票截止前不得發布選舉民調；投票結束後恢復顯示。':'六都市長的公開民調，依縣市、月份逐份對照。'}</p><div class="eskv"><div><span>收錄民調</span><b class="num">${XS?'封關中':n26+' 份'}</b></div><div><span>投票日</span><b class="num">11/28</b></div></div><span class="go">${st==='封關中'?'看封關說明':'看六都'}</span></a>`,
   '2028-president':`<a class="door" href="/election/#election/2028-president"><span class="dk">2028・全國 ${pill('等待第一份民調')}</span><h3>總統大選</h3><p class="meta">依對決組合分開看；假設性組合加註。</p><div class="eskv"><div><span>收錄民調</span><b class="num">0 份</b></div><div><span>投票日</span><b>待中選會公告</b></div></div><span class="go">看規劃</span></a>`,
   '2028-legislator':`<a class="door" href="/election/#election/2028-legislator"><span class="dk">2028・73 個選區 ${pill('等待第一份民調')}</span><h3>立委區域</h3><p class="meta">先挑縣市再挑選區；沒有民調的選區也列出來。</p><div class="eskv"><div><span>有民調的選區</span><b class="num">0／73</b></div><div><span>投票日</span><b>待中選會公告</b></div></div><span class="go">看縣市與選區</span></a>`,
   '2028-party-list':`<a class="door" href="/election/#election/2028-party-list"><span class="dk">2028・全國 ${pill('等待第一份民調')}</span><h3>不分區政黨票</h3><p class="meta">政黨票和政黨支持度是不同題目，分開放；畫出 5% 門檻。</p><div class="eskv"><div><span>收錄民調</span><b class="num">0 份</b></div><div><span>投票日</span><b>待中選會公告</b></div></div><span class="go">看規劃</span></a>`};
@@ -2500,6 +2542,7 @@ renderTrust();
 
 /* ---------- 更新與更正紀錄 ---------- */
 const LOG=[
+ {d:'2026/11/28',k:'網站',t:'選舉民調',x:'2026 九合一新增「開票結果」子頁：22 縣市長得票最高者、和 2022 比換黨執政的縣市、六都開票卡片、其餘 16 縣市對照表，以及縣市議員各黨席次與六都議會是否過半（依中選會計票網站，11/28 23:34–23:40；議員席次為本站依開票數推算，非中選會公告）。'},
  {d:'2026/11/28',k:'網站',t:'選舉民調',x:'選後檢驗口徑統一：「哪一家最接近開票」總表改為只算封關前 30 天內（10/19–11/17）每家最後一份，與總覽卡、各市最接近名單一致；陣營委託的民調和同機構自辦的分開計算並加標籤；各市點圖把 10/19 以前的民調移到下方「更早的民調」分區，僅供參考。'},
  {d:'2026/11/28',k:'網站',t:'選舉民調',x:'選後檢驗：各城市的機構列表預設依「和開票的差距」由小到大排，可切換回依調查時間；各機構總表改依平均誤差排序。投票後 30 天內，2026 九合一在場次列排第一並標「開票對照」。網址改為 pollwitness.reali.work。'},
  {d:'2026/11/28',k:'補齊',t:'選舉民調',x:'填入六都市長開票結果（來源：中選會計票資訊查詢網站，資料時間 11/28 22:01；開票完成：桃園市、台中市、台南市；開票中：台北市 1789/1790、新北市 2727/2728、高雄市 2088/2089 投開票所），選後檢驗區塊上線。'},
@@ -2623,7 +2666,7 @@ function renderHome(){
  $('#doors').innerHTML=`<a class="door" href="/approval/"><span class="dk">施政滿意度</span><h3>${allPos?'<span class="nw">三家最新一期，</span><wbr><span class="nw">對賴清德執政滿意的</span><wbr><span class="nw">都多於不滿意</span>':'三家最新一期的賴清德執政滿意度'}</h3>${appR}<span class="meta">左紫為滿意、右紅為不滿意（%）</span><span class="go">看各家走勢</span></a>
  <a class="door" href="/party/"><span class="dk">政黨支持度</span><h3>${dppTop?'<span class="nw">三家最新一期，</span><wbr><span class="nw">民進黨支持度都排第一</span>':'三家最新一期的政黨支持度'}</h3>${psR}<span class="meta">依序為民進黨、國民黨、民眾黨（%）</span><span class="go">看逐月變化</span></a>
  ${(()=>{const after=Date.now()>=BLACKOUT.end,cut=doy('10-19');
-  if(!eOpen)return `<a class="door" href="/election/2026/polls/"><span class="dk">選舉民調</span><h3>六都市長選情，依縣市、月份對照</h3><p class="dlock"><b>封關中</b>：依法 11/18 起至 11/28 16:00 投票截止前，不得發布選舉民調，投票結束後恢復顯示。</p><span class="meta">${XS?'':`目前收錄六都共 ${nE} 份公開民調；`}2028 總統、立委區域、不分區也會放在選舉總覽。</span><span class="go">看封關說明</span></a>`;
+  if(!eOpen)return `<a class="door" href="/election/2026/results/"><span class="dk">選舉民調</span><h3>六都市長選情，依縣市、月份對照</h3><p class="dlock"><b>封關中</b>：依法 11/18 起至 11/28 16:00 投票截止前，不得發布選舉民調，投票結束後恢復顯示。</p><span class="meta">${XS?'':`目前收錄六都共 ${nE} 份公開民調；`}2028 總統、立委區域、不分區也會放在選舉總覽。</span><span class="go">看封關說明</span></a>`;
   let RS={};try{RS=RESULTS||{}}catch(e){}
   const rows=RACES.map(r=>{const [[nA,pA],[nB,pB]]=r.c,cA=P[pA].t,cB=P[pB].t,R=RS[r.id];
    if(R&&R.a!=null){return `<div><b>${r.name}</b><span>開票 <span style="color:${cA}">${nA} ${R.a.toFixed(1)}</span>・<span style="color:${cB}">${nB} ${R.b.toFixed(1)}</span></span></div>`}
@@ -2827,11 +2870,11 @@ showAb('ab-site');
 const VIEWS=['home','approval','party','election','issues','sources','about'];
 /* 多頁模式：pub/build.py 產出的各分頁會帶 window.__INIT_ROUTE__；在 http(s) 上用乾淨路徑（/approval/），本機 file:// 與 Claude 預覽照舊用 #hash */
 const MP=typeof window.__INIT_ROUTE__==='string'&&/^https?:$/.test(location.protocol);
-const SPATHS=['approval','party','election/2026/polls','election/2026/audit','election','issues','sources','about'];
+const SPATHS=['approval','party','election/2026/results','election/2026/polls','election/2026/audit','election','issues','sources','about'];
 const isRK=k=>VIEWS.includes(k)||/^(election(\/|$)|p\/|ab-|changelog$|disclosure)/.test(k);
 function pathKey(){return decodeURIComponent(location.pathname).replace(/index\.html$/,'').replace(/^\/+|\/+$/g,'')}
 function curKey(){const h=decodeURIComponent(location.hash.slice(1));if(h)return h;if(MP)return pathKey();return window.__INIT_ROUTE__||''}
-function pathFor(k){k=k||'';if(k==='home'||k==='')return '/';if(k==='election/2026')return '/election/2026/polls/';return SPATHS.includes(k)?'/'+k+'/':null}
+function pathFor(k){k=k||'';if(k==='home'||k==='')return '/';if(k==='election/2026')return (typeof e26state==='function'&&e26state()==='已開票')?'/election/2026/results/':'/election/2026/polls/';return SPATHS.includes(k)?'/'+k+'/':null}
 function urlFor(k){const p=pathFor(k);if(p)return p;const h=k.startsWith('election')?'/election/':/^(ab-|changelog|disclosure)/.test(k)?'/about/':location.pathname;return h+'#'+k}
 function go(k){if(!MP){location.hash=k;return}history.pushState(null,'',urlFor(k));route()}
 function setURL(k){history.replaceState(null,'',MP?urlFor(k):'#'+k)}
@@ -2845,8 +2888,72 @@ function pollTarget(id){
  if(id.startsWith('i-')){const x=ISSUES.find(q=>iid(q)===id);if(!x)return null;return ['issues',()=>{istp='all';ilim=1e9;renderIssues();const el=document.getElementById(id);if(el){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2600)}}]}
  if(id.startsWith('e-')){for(const r of RACES){const p=r.polls.find(q=>eid(r,q)===id);if(p)return ['election',()=>{setEView('2026');if(inBlackout()&&!preview)return;race=r;eorg=null;const mo=p.d?+p.d.split('–')[1].split('/')[0]:0;emon=String(mo);emOpen=new Set([mo]);eopen=new Set();renderRace();focusRow(id)}]}}
  return null}
+
+/* 2026 九合一開票結果（中選會計票資訊查詢網站 vote.cec.gov.tw）。w＝得票最高者，r＝第二名；y22＝2022 當選人與當時黨籍（中選會）。
+   議員席次 cs：依中選會各選區開票數與婦女保障名額推算的「得票排序當選」，不是中選會公告的當選名單。 */
+const ELEC26={upd:'11/28 23:45',cupd:'11/28 23:50',src:'中選會計票資訊查詢網站',
+ mayors:[
+ {"c":"台北市","st":[1790,1790],"y22":["蔣萬安","KMT"],"cand":[["蔣萬安","KMT",781312,53.72],["沈伯洋","DPP",664586,45.69],["唐新民","三勢團結促進聯盟",2911,0.2],["郭璽","台灣麻將最大黨",2547,0.18],["蕭文乾","臺灣SoR無法黨",2017,0.14],["林志成","IND",1035,0.07]],"id":"taipei"},
+ {"c":"新北市","st":[2728,2728],"y22":["侯友宜","KMT"],"cand":[["李四川","KMT",1120555,51.21],["蘇巧慧","DPP",1055630,48.25],["蘇輝湟","IND",11833,0.54]],"id":"newtaipei"},
+ {"c":"桃園市","st":[1479,1479],"y22":["張善政","KMT"],"cand":[["張善政","KMT",647498,55.68],["黃世杰","DPP",515453,44.32]],"id":"taoyuan"},
+ {"c":"台中市","st":[1980,1980],"y22":["盧秀燕","KMT"],"cand":[["何欣純","DPP",776310,50.68],["江啟臣","KMT",741231,48.39],["洪麗華","司法正義黨",14113,0.92]],"id":"taichung"},
+ {"c":"台南市","st":[1563,1563],"y22":["黃偉哲","DPP"],"cand":[["陳亭妃","DPP",521419,52.49],["謝龍介","KMT",444098,44.7],["葉人文","IND",22664,2.28],["蕭燐洪","臺灣SoR無法黨",5260,0.53]],"id":"tainan"},
+ {"c":"高雄市","st":[2089,2089],"y22":["陳其邁","DPP"],"cand":[["賴瑞隆","DPP",774882,52.9],["柯志恩","KMT",670728,45.79],["張靜","司法改革黨",7245,0.49],["洪方隆","IND",6452,0.44],["王肇民","IND",5564,0.38]],"id":"kaohsiung"},
+ {"c":"基隆市","st":[288,288],"y22":["謝國樑","KMT"],"cand":[["謝國樑","KMT",99915,51.26],["童子瑋","DPP",92790,47.61],["魏造文","IND",2200,1.13]]},
+ {"c":"新竹市","st":[359,359],"y22":["高虹安","TPP"],"cand":[["高虹安","IND",129159,57.44],["莊競程","DPP",89261,39.7],["何志勇","IND",6422,2.86]]},
+ {"c":"新竹縣","st":[489,492],"y22":["楊文科","KMT"],"cand":[["鄭朝方","DPP",172829,57.27],["徐欣瑩","KMT",122119,40.47],["朱定瑀","IND",6836,2.27]]},
+ {"c":"苗栗縣","st":[508,508],"y22":["鍾東錦","IND"],"cand":[["鍾東錦","KMT",176917,62.21],["陳品安","DPP",107461,37.79]]},
+ {"c":"彰化縣","st":[1087,1087],"y22":["王惠美","KMT"],"cand":[["陳素月","DPP",300929,46.24],["魏平政","KMT",265486,40.79],["邱建富","IND",75633,11.62],["陳重嘉","IND",8785,1.35]]},
+ {"c":"南投縣","st":[496,496],"y22":["許淑華","KMT"],"cand":[["許淑華","KMT",169905,62.5],["温世政","DPP",101958,37.5]]},
+ {"c":"雲林縣","st":[638,638],"y22":["張麗善","KMT"],"cand":[["劉建國","DPP",178357,49.21],["張嘉郡","KMT",178184,49.16],["吳炳輝","IND",3103,0.86],["林佳瑜","IND",2829,0.78]]},
+ {"c":"嘉義市","st":[221,221],"y22":["黃敏惠","KMT"],"cand":[["王美惠","DPP",69815,53.28],["張啓楷","TPP",55364,42.25],["黃宏成台灣阿成世界偉人財神總統","IND",3175,2.42],["陳愷璜","IND",2240,1.71],["王義成","IND",440,0.34]]},
+ {"c":"嘉義縣","st":[540,540],"y22":["翁章梁","DPP"],"cand":[["蔡易餘","DPP",149040,55.87],["吳品叡","IND",117743,44.13]]},
+ {"c":"屏東縣","st":[740,740],"y22":["周春米","DPP"],"cand":[["周春米","DPP",271019,61.46],["蘇清泉","KMT",169953,38.54]]},
+ {"c":"宜蘭縣","st":[436,436],"y22":["林姿妙","KMT"],"cand":[["林國漳","DPP",131828,53.74],["吳宗憲","KMT",108735,44.33],["楊鉯婷","IND",2278,0.93],["陳宏毅","IND",1570,0.64],["劉燦輝","IND",877,0.36]]},
+ {"c":"花蓮縣","st":[344,344],"y22":["徐榛蔚","KMT"],"cand":[["游淑貞","KMT",63013,37.66],["張峻","IND",62656,37.45],["魏嘉賢","IND",41013,24.51],["羅佩秦","台灣工黨",620,0.37]]},
+ {"c":"台東縣","st":[236,236],"y22":["饒慶鈴","KMT"],"cand":[["吳秀華","KMT",68845,61.35],["陳瑩","DPP",40832,36.39],["李吳穎智","IND",1374,1.22],["王志偉","IND",1162,1.04]]},
+ {"c":"澎湖縣","st":[121,121],"y22":["陳光復","DPP"],"cand":[["陳振中","KMT",21832,42.24],["吳淑瑾","DPP",16198,31.34],["葉竹林","IND",10313,19.95],["許智富","IND",2106,4.07],["周倪安","台聯黨",790,1.53],["陳盡川","IND",449,0.87]]},
+ {"c":"金門縣","st":[101,101],"y22":["陳福海","IND"],"cand":[["陳玉珍","KMT",28750,63.5],["李文良","IND",13253,29.27],["張國威","IND",1040,2.3],["梁文韜","IND",763,1.69],["黃世團","IND",720,1.59],["洪和成","IND",606,1.34],["張火木","IND",145,0.32]]},
+ {"c":"連江縣","st":[12,12],"y22":["王忠銘","KMT"],"cand":[["王忠銘","KMT",4494,58.33],["曹爾元","IND",3211,41.67]]}],
+ /* 議員：每縣市 [總席次, {黨:席次}, 尚未開完的選區數] */
+ cs:{'台北市':[61,{KMT:28,DPP:23,TPP:6,IND:2,'新黨':1,'社會民主黨':1},0],'新北市':[68,{DPP:31,KMT:30,IND:4,TPP:3},0],'桃園市':[65,{KMT:30,DPP:24,IND:9,TPP:2},0],'台中市':[65,{DPP:29,KMT:28,IND:5,TPP:3},0],'台南市':[57,{DPP:26,KMT:15,IND:14,TPP:1,'台聯黨':1},0],'高雄市':[65,{DPP:33,KMT:26,IND:6},0],
+  '基隆市':[32,{KMT:13,DPP:11,IND:5,TPP:2,PFP:1},0],'新竹市':[35,{KMT:12,DPP:9,IND:6,TPP:5,NPP:3},0],'新竹縣':[37,{KMT:17,DPP:7,IND:5,TPP:4,NPP:2,'勞動黨':2},4],'苗栗縣':[38,{IND:19,KMT:10,DPP:8,TPP:1},0],'彰化縣':[55,{KMT:26,DPP:16,IND:10,TPP:3},0],'南投縣':[37,{IND:16,KMT:13,DPP:8},0],'雲林縣':[45,{IND:22,DPP:13,KMT:8,TPP:2},0],'嘉義市':[23,{IND:9,KMT:8,DPP:6},0],'嘉義縣':[37,{DPP:21,IND:9,KMT:7},0],'屏東縣':[55,{IND:22,KMT:19,DPP:16},0],'宜蘭縣':[34,{DPP:14,KMT:12,IND:7,PFP:1},0],'花蓮縣':[33,{KMT:14,IND:12,DPP:6,TPP:1},0],'台東縣':[30,{KMT:16,IND:11,DPP:3},0],'澎湖縣':[19,{IND:13,DPP:4,KMT:2},0],'金門縣':[19,{IND:13,KMT:4,DPP:1,TPP:1},0],'連江縣':[9,{KMT:5,IND:4},0]}};
+function renderRes(){const box=$('#resband');if(!box)return;const E=ELEC26,M=E.mayors,pn=k=>k==='TPP'?'民眾黨':(P[k]||{n:k}).n,pc=k=>(P[k]||{c:'var(--oth)'}).c,pt=k=>(P[k]||{t:'var(--ink2)'}).t,fx=v=>v.toFixed(2),f0=v=>v.toLocaleString('en-US'),done=m=>m.st[0]===m.st[1];
+ M.forEach(m=>{m.w=m.cand[0];m.r=m.cand[1]});
+ const chg=m=>m.w[1]===m.y22[1]?(m.w[0]===m.y22[0]?['same','連任']:['same','同黨接棒']):(m.w[0]===m.y22[0]?['same','連任・黨籍改變']:['chg','換黨執政']);
+ const cnt=(arr,f)=>{const o={};arr.forEach(x=>{const k=f(x);o[k]=(o[k]||0)+1});return o};
+ const now=cnt(M,m=>m.w[1]),was=cnt(M,m=>m.y22[1]),nD=M.filter(done).length,nC=M.filter(m=>chg(m)[0]==='chg').length,pend=M.filter(m=>!done(m));
+ const keys=[...new Set([...Object.keys(now),...Object.keys(was)])].sort((a,b)=>(now[b]||0)-(now[a]||0)||(was[b]||0)-(was[a]||0));
+ $('#resh1').innerHTML=`<span class="nw">22 縣市長：</span><wbr><span class="nw">${keys.filter(k=>now[k]).map(k=>`${pn(k)} ${now[k]}`).join('、')}</span>`;
+ $('#reslede').innerHTML=`和 2022 比，<b>${nC} 個縣市換黨執政</b>。數字來自${E.src}（${E.upd}）；中選會正式公告當選人之前，本頁寫「得票最高」，不寫「當選」。`;
+ const tag=m=>{const [c,t]=chg(m);return `<span class="rtag ${c}">${t}</span>`},prog=m=>done(m)?`<span class="rtag done">開票完成</span>`:`<span class="rtag prog">開票中 ${m.st[0]}／${m.st[1]} 所</span>`;
+ const six=M.filter(m=>m.id),rest=M.filter(m=>!m.id);
+ /* 22 縣市磚：顏色＝得票最高者政黨，空心＝開票中，「換」＝和 2022 比換黨執政 */
+ const tile=m=>{const c=chg(m)[0]==='chg';return `<span class="rtile${done(m)?'':' open'}" style="--pc:${pc(m.w[1])};--pt:${pt(m.w[1])}" title="${m.c}：${m.w[0]}（${pn(m.w[1])}）${fx(m.w[2+1])}%"><small>${/^(新竹|嘉義)/.test(m.c)?m.c:m.c.replace(/[市縣]$/,'')}</small><b>${m.w[0]}</b>${c?'<i class="rchg" aria-label="換黨執政">換</i>':''}</span>`};
+ const ptab=`<table class="rpt"><thead><tr><th>政黨</th><th class="num">2026</th><th class="num">2022</th><th class="num">增減</th></tr></thead><tbody>${keys.map(k=>{const d=(now[k]||0)-(was[k]||0);return `<tr><td><span class="rdot" style="background:${pc(k)}"></span>${pn(k)}</td><td class="num"><b>${now[k]||0}</b></td><td class="num">${was[k]||0}</td><td class="num">${d>0?'+'+d:d===0?'0':d}</td></tr>`}).join('')}</tbody></table>`;
+ const crow=x=>`<div class="rcr"><span class="rcn"><span class="rdot" style="background:${pc(x[1])}"></span><b>${x[0]}</b><span class="meta">${pn(x[1])}</span></span><span class="rcv"><span class="num">${f0(x[2])}</span><b class="num">${fx(x[3])}%</b></span><span class="rcb"><i style="width:${x[3]}%;background:${pc(x[1])}"></i></span></div>`;
+ const card=m=>{const big=m.cand.filter(x=>x[3]>=1),small=m.cand.filter(x=>x[3]<1);return `<div class="rcard"><div class="rc1"><b>${m.c}</b>${prog(m)}</div>${big.map(crow).join('')}${small.length?`<p class="meta" style="margin:0">其他 ${small.length} 人合計 ${fx(small.reduce((t,x)=>t+x[3],0))}%</p>`:''}<div class="rr">${chg(m)[1]}・2022：${m.y22[0]}（${pn(m.y22[1])}）</div><a class="lk rlk" href="/election/2026/audit/" data-goacc="${m.id}">看選前民調和開票差多少 →</a></div>`};
+ /* 其餘 16 縣市：前兩名對照條，分母為全部有效票，灰斜紋為其他候選人合計 */
+ const duel=m=>{const oth=Math.max(0,100-m.w[3]-m.r[3]);return `<div class="rduel"><div class="rd1"><b>${m.c}</b><span class="meta">2022 ${m.y22[0]}（${pn(m.y22[1])}）</span>${done(m)?'':`<span class="rtag prog">開票中 ${m.st[0]}／${m.st[1]}</span>`}${tag(m)}</div>
+  <div class="rd2"><span><span style="color:${pt(m.w[1])}"><b>${m.w[0]}</b></span> <span class="meta">${pn(m.w[1])}</span></span><span class="r"><span class="meta">${pn(m.r[1])}</span> <span style="color:${pt(m.r[1])}"><b>${m.r[0]}</b></span></span></div>
+  <div class="rdbar" role="img" aria-label="${m.c}：${m.w[0]} ${fx(m.w[3])}%，${m.r[0]} ${fx(m.r[3])}%，其他 ${fx(oth)}%"><i style="flex:${m.w[3]};background:${pc(m.w[1])}"></i>${oth>0.05?`<i class="ro" style="flex:${oth}"></i>`:''}<i style="flex:${m.r[3]};background:${pc(m.r[1])}"></i></div>
+  <div class="rd2"><b class="num">${fx(m.w[3])}%</b><span class="meta">差 ${fx(m.w[3]-m.r[3])} 點</span><b class="num">${fx(m.r[3])}%</b></div></div>`};
+ const CS=E.cs,cities=Object.keys(CS),natl={};let tot=0,und=0;cities.forEach(c=>{tot+=CS[c][0];und+=CS[c][2];Object.entries(CS[c][1]).forEach(([k,n])=>natl[k]=(natl[k]||0)+n)});
+ const main=['KMT','DPP','TPP','IND'],minor=Object.entries(natl).filter(([k])=>!main.includes(k)).sort((a,b)=>b[1]-a[1]),rows=[...main.map(k=>[k,natl[k]||0]).sort((a,b)=>b[1]-a[1]),['其他政黨',minor.reduce((t,x)=>t+x[1],0)]],mx=Math.max(...rows.map(r=>r[1]));
+ const sixC=six.map(m=>m.c),cityRow=c=>{const [n,ps]=CS[c],maj=Math.floor(n/2)+1,top=Object.entries(ps).sort((a,b)=>b[1]-a[1])[0],oth=Object.entries(ps).filter(([k])=>!['KMT','DPP','TPP'].includes(k));return `<tr><td><b>${c}</b></td><td class="num">${n}</td><td class="num opt">${maj}</td><td class="num" style="color:${pt('KMT')}">${ps.KMT||0}</td><td class="num" style="color:${pt('DPP')}">${ps.DPP||0}</td><td class="num opt" style="color:${pt('TPP')}">${ps.TPP||0}</td><td class="num opt">${oth.reduce((t,x)=>t+x[1],0)}</td><td>${top[1]>=maj?`<b>${pn(top[0])}過半</b>`:`<span class="meta">未過半</span>`}</td></tr>`};
+ box.innerHTML=`<h2>縣市長版圖</h2>
+ <div class="rmap"><div><div class="rtiles">${M.map(tile).join('')}</div><div class="alg" style="margin-top:8px"><span><i style="background:#fff;border:1.5px dashed var(--ink3);border-radius:3px"></i>虛線框＝開票中</span><span>上緣色帶＝得票最高者的政黨</span><span><i class="rchg" style="position:static;display:inline-flex;width:auto;height:auto;padding:0 4px;margin-right:4px">換</i>和 2022 比換黨執政</span></div></div>
+ <div><div class="rsum"><div class="rk"><b class="num">${nD}<span style="font-size:22px;color:var(--ink3)">／22</span></b><span>開票完成</span></div><div class="rk"><b class="num">${nC}</b><span>換黨執政</span></div></div>${ptab}<p class="rnote">${pend.length?`${pend.map(m=>m.c).join('、')}還在開票，數字可能再變。`:'22 縣市都已開票完成。'}</p></div></div>
+ <h3 class="rh">六都</h3><div class="rsix">${six.map(card).join('')}</div>
+ <h3 class="rh">其餘 16 縣市</h3><p class="rnote" style="margin-top:-4px">每列是得票前兩名，長條的分母是全部有效票，灰斜紋是其他候選人合計。</p><div class="r16">${rest.map(duel).join('')}</div>
+ <h2 style="margin-top:48px">縣市議員席次</h2>
+ <div class="rcou"><div><h3 class="rh" style="margin-top:0">22 縣市合計</h3><table class="rpt"><thead><tr><th>政黨</th><th class="num">席次</th><th class="num">占比</th></tr></thead><tbody>${rows.map(([k,n])=>`<tr><td><span class="rdot" style="background:${pc(k)}"></span>${pn(k)}<span class="rcb rmini"><i style="width:${(n/mx*100).toFixed(1)}%;background:${pc(k)}"></i></span></td><td class="num"><b>${n}</b></td><td class="num">${(n/tot*100).toFixed(1)}%</td></tr>`).join('')}<tr><td><b>合計</b></td><td class="num"><b>${tot}</b></td><td class="num"></td></tr></tbody></table></div>
+ <div><h3 class="rh" style="margin-top:0">六都議會有沒有政黨單獨過半</h3><div class="etw"><table class="rct"><thead><tr><th>城市</th><th class="num">席次</th><th class="num opt">過半</th><th class="num">國民黨</th><th class="num">民進黨</th><th class="num opt">民眾黨</th><th class="num opt">其他</th><th>結果</th></tr></thead><tbody>${sixC.map(cityRow).join('')}</tbody></table></div></div></div>
+ <p class="rnote">議員席次是本站依${E.src}各選區開票數（${E.cupd}）與婦女保障名額，照得票高低排出的結果，<b>不是中選會公告的當選名單</b>，正式結果以中選會公告為準。${und?`還有 ${und} 個選區沒開完（新竹縣）。`:''}「其他」含無黨籍與小黨；全國小黨合計 ${rows[rows.length-1][1]} 席（${minor.map(([k,n])=>`${pn(k)} ${n}`).join('、')}）。無黨籍一律分開計算，不算成同一個政黨。</p>`;
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-goacc]');if(!a)return;if(a.dataset.goacc)accR=a.dataset.goacc});
 let esub='polls';
-function setESub(v){esub=v==='audit'?'audit':'polls';const b=$('#ebody');if(b)b.dataset.sub=esub;document.querySelectorAll('[data-esub]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.esub===esub)));let has=false;try{has=Object.keys(RESULTS).length>0}catch(e){}const t=$('#esubt');if(t)t.hidden=has;const eb=$('#eaeb');if(eb)eb.textContent=has?'選後檢驗・已開票':'選後檢驗・開票後更新';if(esub==='audit'&&typeof renderAcc==='function')renderAcc()}
+function setESub(v){esub=['audit','results'].includes(v)?v:'polls';const b=$('#ebody');if(b)b.dataset.sub=esub;document.querySelectorAll('[data-esub]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.esub===esub)));let has=false;try{has=Object.keys(RESULTS).length>0}catch(e){}const t=$('#esubt');if(t)t.hidden=has;const eb=$('#eaeb');if(eb)eb.textContent=has?'選後檢驗・已開票':'選後檢驗・開票後更新';if(esub==='audit'&&typeof renderAcc==='function')renderAcc();if(esub==='results')renderRes()}
 document.addEventListener('click',e=>{const x=e.target.closest('[data-esub]');if(!x)return;setESub(x.dataset.esub);setURL('election/2026/'+esub)});
 let gaLast='';
 function gaView(path){if(!window.GA_ON)return;const p='/'+String(path).replace(/^p\/.*/,'p').replace(/^(ab-|disclosure-sum).*/,'about');if(p===gaLast)return;gaLast=p;const cp=MP?(pathFor(p.slice(1))||p):location.pathname+p.slice(1);gtag('event','page_view',{page_title:document.title+'｜'+p,page_location:MP?location.origin+cp:location.origin+location.pathname+'#'+p.slice(1),page_path:cp})}
@@ -2854,7 +2961,7 @@ function route(){
  const raw=curKey();let act=null,h=raw==='disclosure'?'about':raw;
  if(raw==='changelog'||/^(ab-|disclosure-sum$)/.test(raw)){h='about';act=()=>{const el=document.getElementById(raw);if(!el)return;const sec=el.closest('.abg');if(sec)showAb(sec.id);if(sec===el)showAb(sec.id,1);else el.scrollIntoView({block:'start'})}}
  if(raw.startsWith('p/')){const t=pollTarget(raw.slice(2));if(t){h=t[0];act=t[1]}else h='home'}
- if(raw==='election'||raw.startsWith('election/')){h='election';const seg=raw.split('/').slice(1);let ev=seg[0]||'hub';if(ev!=='hub'&&ev!=='2026'&&!E28[ev])ev='hub';if(ev==='2026'){const was=esub,s1=seg[1]||'';setESub(s1==='audit'?'audit':'polls');if(s1){const r=RACES.find(q=>q.id===s1);if(r){if(r!==race){race=r;emon='all';eorg=null;emOpen=null;eopen=new Set()}if(was==='audit')act=()=>{const st=document.querySelector('#ebody .estick');if(st)st.scrollIntoView({block:'start'})}}}}setEView(ev)}
+ if(raw==='election'||raw.startsWith('election/')){h='election';const seg=raw.split('/').slice(1);let ev=seg[0]||'hub';if(ev!=='hub'&&ev!=='2026'&&!E28[ev])ev='hub';if(ev==='2026'){const was=esub,s1=seg[1]||'';setESub(['audit','results','polls'].includes(s1)?s1:(s1?'polls':(e26state()==='已開票'?'results':'polls')));if(s1){const r=RACES.find(q=>q.id===s1);if(r){if(r!==race){race=r;emon='all';eorg=null;emOpen=null;eopen=new Set()}if(was==='audit')act=()=>{const st=document.querySelector('#ebody .estick');if(st)st.scrollIntoView({block:'start'})}}}}setEView(ev)}
  const v=VIEWS.includes(h)?h:'home';
  gaView(raw||'home');
  const chg=curView&&curView!==v;if(chg)scrollTo(0,0);curView=v;
