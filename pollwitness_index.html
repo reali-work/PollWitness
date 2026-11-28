@@ -699,7 +699,7 @@ tr.er.on{background:#fff7d6}
 .rmapc{min-width:0}.rys{margin-bottom:12px}#twmap{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
 #twmap .twc path{stroke:#fff;stroke-width:.8;stroke-linejoin:round;transition:fill .35s;cursor:pointer}#twmap .twc path.on,#twmap .twc path.hl{stroke:var(--ink);stroke-width:2}
 #twmap .twbox{fill:#FBF8F3;stroke:var(--line);cursor:pointer}#twmap .twhit{fill:transparent;cursor:pointer}#twmap .twxo{fill:none;stroke:var(--hi);stroke-width:3;stroke-linejoin:round;pointer-events:none}
-#twmap text{font-size:12px;font-weight:700;pointer-events:none;font-family:inherit}#twmap .twli{transition:fill .35s}#twmap .twlo{fill:var(--ink2);pointer-events:auto;cursor:pointer}#twmap .twld{stroke:var(--ink3);stroke-width:1}@media(max-width:640px){#twmap text{font-size:14px}}
+#twmap text{font-size:12px;font-weight:700;pointer-events:none;font-family:inherit}#twmap .twli{transition:fill .35s}#twmap .twlo{fill:var(--ink2);pointer-events:auto;cursor:pointer}#twmap .twld{stroke:var(--ink3);stroke-width:1}#twmap .twlo.chg{fill:var(--ink);paint-order:stroke;stroke:var(--hi);stroke-width:8px;stroke-linejoin:round}@media(max-width:640px){#twmap text{font-size:14px}}
 .rmh{font-size:14px;color:var(--ink2);margin:0 0 4px}.rchl{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:14px}.rchl li{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--line)}.rchl b{min-width:4em}
 .rflash{animation:rfl 1.6s}@keyframes rfl{0%,40%{box-shadow:0 0 0 4px var(--hi)}100%{box-shadow:0 0 0 0 transparent}}
 .rtiles{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
@@ -2998,17 +2998,18 @@ function renderRes(){const box=$('#resband');if(!box)return;const E=ELEC26,M=E.m
   const ins=C.filter(([,v])=>v[4]).map(([c,v])=>`<rect class="twbox" data-c="${c}" x="${v[4][0]}" y="${v[4][1]}" width="${v[4][2]}" height="${v[4][3]}" rx="8"/>`).join('');
   const paths=C.map(([c,v])=>`<path data-c="${c}" d="${v[0]}"/>`).join('');
   const hit=C.filter(([,v])=>!v[4]&&v[3]<600).map(([c,v])=>`<circle class="twhit" data-c="${c}" cx="${v[1]}" cy="${v[2]}" r="11"/>`).join('');
-  const lab=C.map(([c,v])=>{if(LEAD[c]){const [x,y,a]=LEAD[c];return `<line x1="${x+(a==='end'?2:-2)}" y1="${y+4}" x2="${v[1]}" y2="${v[2]}" class="twld"/><text x="${x}" y="${y}" text-anchor="${a}" class="twlo" data-c="${c}">${short(c)}</text>`}
+  const lab=C.map(([c,v])=>{if(LEAD[c]){const [x,y,a]=LEAD[c];return `<line x1="${x+(a==='end'?2:-2)}" y1="${y+4}" x2="${v[1]}" y2="${v[2]}" class="twld"/><text x="${x}" y="${y}" text-anchor="${a}" class="twlo" data-lead="1" data-c="${c}">${short(c)}</text>`}
    if(v[4]){return `<text x="${v[4][0]+10}" y="${v[4][1]+18}" class="twlo" data-c="${c}">${short(c)}</text>`}
    const [x,y]=LPOS[c]||[v[1],v[2]];return `<text x="${x}" y="${y+4}" text-anchor="middle" class="twli" data-l="${c}">${short(c)}</text>`}).join('');
   return `<svg id="twmap" viewBox="0 0 400 540" role="img" aria-label="22 縣市長版圖，可切換年份">${ins}<g class="twc">${paths}</g><g class="twx"></g>${hit}<g class="twl">${lab}</g></svg>`};
+ const bigSegs=d=>{const S=d.split(/(?=M)/).map(g=>{const n=(g.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number),xs=n.filter((_,i)=>!(i%2)),ys=n.filter((_,i)=>i%2);return [g,(Math.max(...xs)-Math.min(...xs))*(Math.max(...ys)-Math.min(...ys))]}),mx=Math.max(...S.map(x=>x[1]));return S.filter(x=>x[1]>=mx*.15).map(x=>x[0]).join('')};
  const KO=['KMT','DPP','TPP','IND'];
  const paintRes=()=>{const y=resY,p=prevY(y),svg=$('#twmap');if(!svg)return;
   document.querySelectorAll('[data-resy]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.resy===y)));
   svg.querySelectorAll('.twc path').forEach(el=>{const k=win(y,el.dataset.c)[1];el.style.fill=pc(k)});
   svg.querySelectorAll('[data-l]').forEach(el=>{const k=win(y,el.dataset.l)[1];el.style.fill=['TPP','NPP'].includes(k)?'var(--ink)':'#fff'});
   const ch=rsort(M.map(m=>m.c)).filter(c=>isChg(y,c));
-  svg.querySelector('.twx').innerHTML=ch.map(c=>{const v=TWMAP[c];return v[4]?`<rect x="${v[4][0]+1.5}" y="${v[4][1]+1.5}" width="${v[4][2]-3}" height="${v[4][3]-3}" rx="7" class="twxo"/>`:`<path d="${v[0]}" class="twxo"/>${v[3]<600?`<circle cx="${v[1]}" cy="${v[2]}" r="8" class="twxo"/>`:''}`}).join('');
+  svg.querySelectorAll('.twlo[data-lead]').forEach(el=>el.classList.toggle('chg',ch.includes(el.dataset.c)));svg.querySelector('.twx').innerHTML=ch.map(c=>{const v=TWMAP[c];return v[4]?`<rect x="${v[4][0]+1.5}" y="${v[4][1]+1.5}" width="${v[4][2]-3}" height="${v[4][3]-3}" rx="7" class="twxo"/>`:`<path d="${bigSegs(v[0])}" class="twxo"/>`}).join('');
   const cnt=yy=>{const o={};M.forEach(m=>{const k=win(yy,m.c)[1];o[k]=(o[k]||0)+1});return o},now=cnt(y),was=p?cnt(p):{};
   const ks=[...KO.filter(k=>now[k]||was[k]),...Object.keys({...now,...was}).filter(k=>!KO.includes(k))];
   $('#rmlg').innerHTML=ks.filter(k=>now[k]).map(k=>`<span><i style="background:${pc(k)}"></i>${pn(k)}</span>`).join('')+(p?`<span><i style="background:none;border:3px solid var(--hi);border-radius:3px"></i>和 ${p} 比換黨執政</span>`:'')+(y==='2018'?'<span>高雄 2020 補選不另列</span>':'');
