@@ -700,6 +700,15 @@ tr.er.on{background:#fff7d6}
 #resband .rcard{box-shadow:inset 0 4px 0 var(--pc,var(--cocoa)),var(--shadow)}
 .rsumh{font-size:22px;line-height:1.35;margin:0 0 4px;text-wrap:balance}.rsumh+.meta{margin:0 0 24px}
 .enav .esub .ls{display:none}@media(max-width:640px){.enav .esub .lf{display:none}.enav .esub .ls{display:inline}}
+.gres{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;background:var(--panel);border-radius:14px;padding:12px 16px;font-size:16px}.gsrc{margin:8px 0 0}
+.gr{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr) 96px;gap:4px 16px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.gr.ghd{font-size:13px;font-weight:700;color:var(--ink3);padding:8px 0}
+.go b{display:flex;align-items:center;font-size:14px}.go>span{display:block;font-size:12px;color:var(--ink3);line-height:1.4}
+.gt{display:flex;align-items:center;gap:8px;height:24px;background:var(--sand);border-radius:4px}
+.gb{display:block;height:100%;min-width:3px;background:#4c5561;border-radius:4px;flex:none}.gb.web{background:repeating-linear-gradient(135deg,#4c5561 0 5px,#8a9099 5px 8px)}.gb.pc{outline:1.5px dashed #b4322a;outline-offset:1px}
+.gl{font-size:13px;white-space:nowrap}.gx{text-align:right}.gw{font-size:12px;font-weight:700;color:var(--ink);background:var(--hi);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.gnote{margin:12px 0 0}#accv .atop.gr{background:none}
+@media(max-width:640px){.gr{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"o x" "t t"}.gr .go{grid-area:o}.gr .gt{grid-area:t}.gr .gx{grid-area:x}.gr.ghd>span:nth-child(2){display:none}}
 .rmapc{min-width:0}.rys{margin-bottom:12px}#twmap{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
 #twmap .twc path{stroke:#fff;stroke-width:.8;stroke-linejoin:round;transition:fill .35s;cursor:pointer}#twmap .twc path.on,#twmap .twc path.hl{stroke:var(--ink);stroke-width:2}
 #twmap .twbox{fill:#FBF8F3;stroke:var(--line);cursor:pointer}#twmap .twhit{fill:transparent;cursor:pointer}#twmap .twxo{fill:none;stroke:var(--hi);stroke-width:3;stroke-linejoin:round;pointer-events:none}
@@ -2093,18 +2102,18 @@ function renderAcc(){if(XS)return;
  const dot=(x,i)=>{const c=x.pl>0?cA.c:x.pl<0?cB.c:'var(--ink3)',web=x.p.m==='網路問卷',a=X(x.al),d=X(x.pl),l=Math.min(+a,+d),w=Math.abs(a-d),rk=i!=null&&accSort==='err'&&i<3?i+1:0;
   return `<div class="adr${rk?' atop':''}"><span class="ao"><b>${rk?`<span class="arank" aria-label="第 ${rk} 接近">${rk}</span>`:''}${sh(x.p.who)}</b><span>${x.p.d}${x.p.pc?'・陣營委託':''}${web?'・網路問卷':''}</span></span><span class="aax" role="img" aria-label="${sh(x.p.who)}預測${x.pl>0?A[0]+'領先 '+fx(x.pl):x.pl<0?B[0]+'領先 '+fx(-x.pl):'平手'}，和開票差 ${fx(x.e)} 個百分點"><i class="ab"></i><i class="az"></i><i class="ag" style="left:${l}%;width:${w}%"></i><i class="aa" style="left:${a}%"></i><i class="ad${x.p.pc?' pc':''}" style="left:${d}%;${web?`background:#fff;border:2.5px solid ${c}`:`background:${c}`}"></i></span><span class="ae">差 <b class="num">${fx(x.e)}</b></span></div>`};
  const pin=`<div class="adr apin" aria-hidden="true"><span></span><span class="aax"><i class="aa" style="left:${X(al)}%"></i><i class="apl" style="left:${X(al)}%">開票</i></span><span></span></div>`;
- $('#accv').innerHTML=`<div class="ares"><span style="color:${cA.t}"><b>${A[0]}</b> <b class="num big">${fx(R.a)}%</b></span><span class="meta">開票結果</span><span style="color:${cB.t}"><b class="num big">${fx(R.b)}%</b> <b>${B[0]}</b></span></div>
-  <div class="arb" role="img" aria-label="開票結果：${A[0]} ${fx(R.a)}%，${B[0]} ${fx(R.b)}%"><i style="flex:${R.a};background:${cA.c}"></i><i style="flex:${rest};background:var(--mid)"></i><i style="flex:${R.b};background:${cB.c}"></i></div>
-  <p class="arm">${al?`${al>0?A[0]:B[0]}領先 <b class="num">${fx(Math.abs(al))}</b> 個百分點（黑線）`:'兩人得票率相同'}　<span class="meta">資料來源：${R.src||'中選會'}（${R.upd||''}${R.fin?'，開票完成':'，開票中，數字可能再變'}）</span></p>
+ const gmax=Math.max(10,Math.ceil(Math.max(...my.map(x=>x.e))*1.25/5)*5),win=al>0?A[0]:al<0?B[0]:'';
+ const gbar=(x,i)=>{const web=x.p.m==='網路問卷',rk=i!=null&&accSort==='err'&&i<3?i+1:0,wrong=al!==0&&(x.pl===0||Math.sign(x.pl)!==Math.sign(al)),pred=x.pl>0?`${A[0]} +${fx(x.pl)}`:x.pl<0?`${B[0]} +${fx(-x.pl)}`:'平手';
+  return `<div class="gr${rk?' atop':''}"><span class="go"><b>${rk?`<span class="arank" aria-label="第 ${rk} 接近">${rk}</span>`:''}${sh(x.p.who)}</b><span>預測：${pred}・${x.p.d}${x.p.pc?'・陣營委託':''}${web?'・網路問卷':''}</span></span><span class="gt" role="img" aria-label="${sh(x.p.who)}預測${x.pl>0?A[0]+'領先 '+fx(x.pl):x.pl<0?B[0]+'領先 '+fx(-x.pl):'平手'}，和開票差 ${fx(x.e)} 個百分點${wrong?'，預測的領先者和實際當選人不同':''}"><i class="gb${web?' web':''}${x.p.pc?' pc':''}" style="width:${(x.e/gmax*100).toFixed(1)}%"></i><b class="gl num">差 ${fx(x.e)}</b></span><span class="gx">${wrong?'<span class="gw">✗ 方向錯</span>':''}</span></div>`};
+ $('#accv').innerHTML=`<div class="gres"><span>開票：<b style="color:${cA.t}">${A[0]} <span class="num">${fx(R.a)}%</span></b>　<b style="color:${cB.t}">${B[0]} <span class="num">${fx(R.b)}%</span></b></span><b>${al?`${win}領先 <span class="num">${fx(Math.abs(al))}</span> 點`:'兩人得票率相同'}</b></div>
+  <p class="meta gsrc">資料來源：${R.src||'中選會'}（${R.upd||''}${R.fin?'，開票完成':'，開票中，數字可能再變'}）</p>
   ${(()=>{const c=SS.filter(x=>x.r===r),pool=c.slice().sort(cmpE).slice(0,3);let t='';if(c.length){const d=c.reduce((t,x)=>t+x.pl-x.al,0)/c.length;t=`<p class="arm abias">投票前 30 天的 ${c.length} 份民調，${Math.abs(d)<0.5?'平均起來沒有特別看好哪一方':`平均起來比開票結果更看好${d>0?A[0]:B[0]}，多估了 <b class="num">${fx(Math.abs(d))}</b> 個百分點`}。</p>`}else return '<p class="arm abias meta">這一市投票前 30 天（10/19 以後）沒有民調，不比較哪一家最接近；下方只列更早的民調，僅供參考。</p>';
    return t})()}
-  <div class="actl"><span class="actt">各家最後一份民調預測誰領先${myRecent.length&&accSort==='err'?'<span class="meta">・1、2、3 是最接近開票的三家</span>':''}</span><span class="seg asort" role="group" aria-label="排序方式"><button type="button" data-asort="err" aria-pressed="${accSort==='err'}">依差距</button><button type="button" data-asort="time" aria-pressed="${accSort==='time'}">依調查時間</button></span></div>
-  <div class="adr ahd" aria-hidden="true"><span><span class="dsk">機構</span><span class="mob">機構與預測</span></span><span class="ahm">預測領先幅度</span><span>和開票差多少</span></div>
-  ${myRecent.length?pin:''}
-  ${myRecent.map((x,i)=>dot(x,i)).join('')}
-  ${myEarly.length?`<div class="aearly">更早的民調（10/19 以前，${myRecent.length?'不列入上方最接近名單，':''}僅供參考）</div>${myRecent.length?'':pin}<div class="aold">${myEarly.map(x=>dot(x)).join('')}</div>`:(myRecent.length?'':pin)}
-  <div class="atk"><span></span><span class="atkm"><span>${A[0]} +${lim}</span><span>平手</span><span>${B[0]} +${lim}</span></span><span></span></div>
-  <div class="alg"><span><i style="background:${cA.c}"></i>預測${A[0]}領先</span><span><i style="background:${cB.c}"></i>預測${B[0]}領先</span><span><i style="background:#fff;border:2px solid var(--ink3)"></i>網路問卷</span><span><i class="lgag"></i>和開票的差距</span><span><i class="lgaa"></i>開票結果</span></div>${myRecent.length?'<p class="meta anote">只有一場選舉，準不準有不少運氣成分，不代表這家每次都準。</p>':''}`;
+  <div class="actl"><span class="actt">各家最後一份民調和開票差幾點${myRecent.length&&accSort==='err'?'<span class="meta">・1、2、3 是最接近開票的三家</span>':''}</span><span class="seg asort" role="group" aria-label="排序方式"><button type="button" data-asort="err" aria-pressed="${accSort==='err'}">依差距</button><button type="button" data-asort="time" aria-pressed="${accSort==='time'}">依調查時間</button></span></div>
+  <div class="gr ghd" aria-hidden="true"><span>機構與預測</span><span>和開票差多少（個百分點，越長越不準）</span><span></span></div>
+  ${myRecent.map((x,i)=>gbar(x,i)).join('')}
+  ${myEarly.length?`<div class="aearly">更早的民調（10/19 以前，${myRecent.length?'不列入上方最接近名單，':''}僅供參考）</div><div class="aold">${myEarly.map(x=>gbar(x)).join('')}</div>`:''}
+  <p class="meta gnote">長條＝預測的領先幅度和開票差幾點，從 0 起算，越長越不準。斜紋＝網路問卷；紅虛線框＝陣營委託。「✗ 方向錯」＝預測領先的人和實際當選人不同。</p>${myRecent.length?'<p class="meta anote">只有一場選舉，準不準有不少運氣成分，不代表這家每次都準。</p>':''}`;
  const g=new Map();S0.forEach(x=>{if(!g.has(x.k))g.set(x.k,[]);g.get(x.k).push(x)});
  const T=[...g].map(([k,a])=>({w:a[0].nm,web:a.some(x=>x.p.m==='網路問卷'),pc:a.some(x=>x.p.pc),n:a.length,c:a.filter(x=>x.hit!==null).length,h:a.filter(x=>x.hit).length,e:a.reduce((s,x)=>s+x.e,0)/a.length,d:Math.round(a.reduce((s,x)=>s+x.days,0)/a.length),cities:a.map(x=>x.r.name.replace('市','')).join('、')})).sort((a,b)=>(a.n<2)-(b.n<2)||a.e-b.e||b.n-a.n||a.w.localeCompare(b.w,'zh-Hant'));
  const mx=Math.max(...T.map(t=>t.e),1);if(!T.length){$('#acct').innerHTML='<tbody><tr><td class="meta">封關前 30 天內（10/19 以後）沒有可比較的民調。</td></tr></tbody>'}else
@@ -2574,6 +2583,7 @@ renderTrust();
 
 /* ---------- 更新與更正紀錄 ---------- */
 const LOG=[
+ {d:'2026/11/29',k:'網站',t:'選舉民調',x:'選後檢驗各市改成「差距長條」：每家一條，從 0 起算、由小排到大，越長越不準；機構名稱下寫原本的預測，猜錯誰當選的標「方向錯」；最上方一個開票結果框。'},
  {d:'2026/11/29',k:'網站',t:'選舉民調',x:'開票結果頁最上方加上一句大局總結與換黨縣市名單；六都開票卡加上勝選政黨色頂線、版面收緊；手機版 2026 子頁改用短標；選後檢驗在封關前 30 天沒有民調的城市（台南），開票標籤移到「更早的民調」下方；修正選舉導覽列底色。'},
  {d:'2026/11/29',k:'網站',t:'全站',x:'全站校正：修正施政滿意度、政黨支持度趨勢圖無法顯示的錯誤，以及選舉頁切換場次後出錯的問題；間距統一為 4 的倍數、手機上的小連結點擊範圍放大、排名徽章文字加深；政黨名稱統一寫「民眾黨」。'},
  {d:'2026/11/29',k:'網站',t:'選舉民調',x:'選舉頁的切換按鈕移到標題下方：第一排是場次（文字分頁，選中的加黃線），第二排是 2026 九合一的三個子頁（資料夾標籤，選中的和內容連在一起）；標題上方不再放按鈕。'},
