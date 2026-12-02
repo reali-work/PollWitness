@@ -1320,6 +1320,8 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
 <div class="tip" id="tip"></div>
 
 <script>
+/* 公開版各分頁只把自己的區塊放在 HTML 裡，其他區塊包在 <template data-pw>；程式開始前先還原，讓渲染照舊 */
+document.querySelectorAll('section[data-view]>template[data-pw]').forEach(t=>t.replaceWith(t.content));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 展開區：高度與內容分開動 */
 function edToggle(row,on){if(!row)return;const td=row.firstElementChild;if(!td)return;
@@ -3085,12 +3087,15 @@ function setESub(v){esub=['audit','results'].includes(v)?v:'polls';const b=$('#e
 document.addEventListener('click',e=>{const x=e.target.closest('[data-esub]');if(!x)return;setESub(x.dataset.esub);setURL('election/2026/'+esub)});
 let gaLast='';
 function gaView(path){if(!window.GA_ON)return;const p='/'+String(path).replace(/^p\/.*/,'p').replace(/^(ab-|disclosure-sum).*/,'about');if(p===gaLast)return;gaLast=p;const cp=MP?(pathFor(p.slice(1))||p):location.pathname+p.slice(1);gtag('event','page_view',{page_title:document.title+'｜'+p,page_location:MP?location.origin+cp:location.origin+location.pathname+'#'+p.slice(1),page_path:cp})}
+/* 多頁模式：載入完成後，非目前分頁的區塊先收起（不留在頁面裡），切換時再接回；搜尋引擎看到的每頁只有自己的內容 */
+function attachView(v){const P=window.__PARK;if(!P||!P[v])return;const [ph,sec]=P[v];ph.replaceWith(sec);delete P[v]}
+function viewOf(raw){if(raw==='election'||raw.startsWith('election/'))return 'election';if(/^(changelog|ab-|disclosure)/.test(raw))return 'about';if(raw.startsWith('p/'))return {a:'approval',p:'party',i:'issues',e:'election'}[raw[2]]||'home';return VIEWS.includes(raw)?raw:'home'}
 function route(){
- const raw=curKey();let act=null,h=raw==='disclosure'?'about':raw;
+ const raw=curKey();attachView(viewOf(raw));let act=null,h=raw==='disclosure'?'about':raw;
  if(raw==='changelog'||/^(ab-|disclosure-sum$)/.test(raw)){h='about';act=()=>{const el=document.getElementById(raw);if(!el)return;const sec=el.closest('.abg');if(sec)showAb(sec.id);if(sec===el)showAb(sec.id,1);else el.scrollIntoView({block:'start'})}}
  if(raw.startsWith('p/')){const t=pollTarget(raw.slice(2));if(t){h=t[0];act=t[1]}else h='home'}
  if(raw==='election'||raw.startsWith('election/')){h='election';const seg=raw.split('/').slice(1);let ev=seg[0]||'hub';if(ev!=='hub'&&ev!=='2026'&&!E28[ev])ev='hub';if(ev==='2026'){const was=esub,s1=seg[1]||'';setESub(['audit','results','polls'].includes(s1)?s1:(s1?'polls':(e26state()==='已開票'?'results':'polls')));if(s1){const r=RACES.find(q=>q.id===s1);if(r){if(r!==race){race=r;emon='all';eorg=null;emOpen=null;eopen=new Set()}if(was==='audit')act=()=>{const st=document.querySelector('#ebody .estick');if(st)st.scrollIntoView({block:'start'})}}}}setEView(ev)}
- const v=VIEWS.includes(h)?h:'home';
+ const v=VIEWS.includes(h)?h:'home';attachView(v);
  gaView(raw||'home');
  const chg=curView&&curView!==v;if(chg)scrollTo(0,0);curView=v;
  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
@@ -3193,6 +3198,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-xpng
 const nt=$('#notice');
 if(inBlackout()){nt.hidden=false;nt.firstElementChild.innerHTML='<b>選舉民調封關中</b>（11/18 00:00 至 11/28 16:00）：選舉區塊自動隱藏，施政滿意度與政黨支持度照常顯示。'}
 renderESw();renderLock();renderRace();route();placeENav();setNavh();
+if(MP)addEventListener('DOMContentLoaded',()=>{window.__PARK={};document.querySelectorAll('section[data-view]').forEach(sec=>{if(sec.classList.contains('on'))return;const ph=document.createElement('section');ph.dataset.view=sec.dataset.view;__PARK[sec.dataset.view]=[ph,sec];sec.replaceWith(ph)})})
 /* 封關自動解除：頁面開著跨過投票截止時，自動重畫選舉、首頁與公告；封關中每分鐘更新倒數 */
 if(inBlackout()){if(XS)setTimeout(()=>location.reload(),BLACKOUT.end-Date.now()+10*60*1000);const unlock=()=>{nt.hidden=true;renderESw();renderLock();renderRace();renderPI();renderHome();route()};
  const ms=BLACKOUT.end-Date.now()+1000;if(ms<2147483647)setTimeout(unlock,ms);

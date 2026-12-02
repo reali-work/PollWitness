@@ -77,7 +77,101 @@ def sub(pattern, repl, s, label):
     return out
 
 
-def build_page(src, page, titles):
+def section_spans(s):
+    """回傳每個頂層 section[data-view] 的 (view, 內容起點, 內容終點)；內層 <section> 用深度計算配對。"""
+    out = []
+    for m in re.finditer(r'<section data-view="([^"]+)"[^>]*>', s):
+        depth, i = 1, m.end()
+        for t in re.finditer(r'<(/?)section\b[^>]*>', s[i:]):
+            depth += -1 if t.group(1) else 1
+            if depth == 0:
+                out.append((m.group(1), i, i + t.start()))
+                break
+        else:
+            sys.exit('section 沒有配對：' + m.group(1))
+    return out
+
+
+def wrap_other_views(s, view):
+    """非本頁的區塊包進 <template data-pw>：原始 HTML 只露出本頁內容，頁面程式啟動時再還原。"""
+    spans = [x for x in section_spans(s) if x[0] != view]
+    for v, a, b in sorted(spans, key=lambda x: -x[1]):
+        s = s[:a] + '<template data-pw>' + s[a:b] + '</template>' + s[b:]
+    return s
+
+
+def strip_tags(h):
+    h = re.sub(r'</li>\s*<li>', '；', h)
+    h = re.sub(r'<[^>]+>', '', h)
+    return re.sub(r'\s+', ' ', html.unescape(h)).strip().rstrip('；')
+
+
+def faq_items(src):
+    """從母版 DIS 取「讀民調常見問題」（g='faq'），題目用 FQ 對照的問句。"""
+    fq = {}
+    m = re.search(r'FQ=(\{.*?\});', src)
+    if m:
+        fq = json.loads(m.group(1))
+    items = re.findall(r"\['([^']+)','faq',`(.*?)`\]", src, flags=re.S)
+    return [(fq.get(t, t), strip_tags(b)) for t, b in items]
+
+
+def json_ld(src, page, asof_iso):
+    url = SITE + path_of(page['key'])
+    org = {'@type': 'Organization', '@id': SITE + '/#org', 'name': BRAND, 'alternateName': ['民意目擊者', 'PollWitness'],
+           'url': SITE + '/', 'logo': SITE + '/icon-512.png'}
+    site = {'@type': 'WebSite', '@id': SITE + '/#website', 'name': BRAND, 'alternateName': ['民意目擊者', 'PollWitness'],
+            'url': SITE + '/', 'inLanguage': 'zh-Hant-TW', 'publisher': {'@id': SITE + '/#org'}}
+    web = {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': page['title'], 'description': page['desc'],
+           'inLanguage': 'zh-Hant-TW', 'isPartOf': {'@id': SITE + '/#website'}, 'dateModified': asof_iso}
+    graph = [org, site, web]
+    if page['key']:
+        crumbs = [('首頁', SITE + '/')]
+        parts = page['key'].split('/')
+        names = {'approval': '施政滿意度', 'party': '政黨支持度', 'election': '選舉民調', 'issues': '議題民調',
+                 'sources': '追蹤來源', 'about': '揭露聲明與方法', 'results': '開票結果', 'polls': '選前民調', 'audit': '選後開票檢驗'}
+        if parts[0] == 'election' and len(parts) > 1:
+            crumbs.append(('選舉民調', SITE + '/election/'))
+            crumbs.append(('2026 九合一' + names[parts[-1]], url))
+        else:
+            crumbs.append((names[parts[0]], url))
+        graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]})
+    ds = DATASETS.get(page['key'])
+    if ds:
+        graph.append({'@type': 'Dataset', '@id': url + '#dataset', 'name': ds[0], 'description': ds[1], 'url': url,
+                      'keywords': ds[2], 'inLanguage': 'zh-Hant-TW', 'isAccessibleForFree': True,
+                      'spatialCoverage': {'@type': 'Place', 'name': '台灣'},
+                      'dateModified': asof_iso, 'creator': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}})
+        if ds[3]:
+            graph[-1]['temporalCoverage'] = ds[3]
+    if page['key'] == 'about':
+        qa = faq_items(src)
+        if qa:
+            graph.append({'@type': 'FAQPage', '@id': url + '#faq', 'mainEntity': [
+                {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]})
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, separators=(',', ':'))
+    return '<script type="application/ld+json">' + data.replace('</', '<\\/') + '</script>\n'
+
+
+# Dataset：名稱、說明、關鍵字、時間範圍（只標有逐筆民調資料的頁面）
+DATASETS = {
+    'approval': ('台灣總統施政滿意度民調整理', '各家民調機構公開發布的總統施政滿意度與信任度，逐期記錄調查日期、樣本數、抽樣誤差、委託與執行單位及原始出處；不同機構分開呈現、不做平均。',
+                 ['施政滿意度', '總統', '民意調查', '台灣'], None),
+    'party': ('台灣政黨支持度民調整理', '各家民調機構公開發布的全國政黨支持度、藍綠陣營與政黨好感度，逐期記錄題目、樣本、誤差、委託與執行單位及原始出處；不同機構分開呈現。',
+              ['政黨支持度', '民進黨', '國民黨', '民眾黨', '民意調查', '台灣'], None),
+    'issues': ('台灣全國性議題民調整理', '國防、兩岸、能源、經濟與民生、國會、司法、社會、外交等全國性議題的公開民調，附題目原文或報導轉述、委託與執行單位及原始出處。',
+               ['議題民調', '民意調查', '台灣'], None),
+    'election/2026/polls': ('2026 六都市長選前民調整理', '2026 年台北、新北、桃園、台中、台南、高雄市長選舉的公開選前民調，逐筆記錄調查日期、方式、樣本、誤差、委託與執行單位及原始出處。',
+                            ['2026 九合一', '六都市長', '選舉民調', '台灣'], None),
+    'election/2026/results': ('2026 九合一縣市長與縣市議員開票結果', '2026 年 22 縣市長各候選人得票數與得票率、和 2022 的當選人對照，以及縣市議員各黨席次；數字來自中選會計票資訊。',
+                              ['2026 九合一', '開票結果', '縣市長', '縣市議員', '台灣'], '2026-11-28'),
+    'election/2026/audit': ('2026 六都選前民調與開票結果比較', '把 2026 六都市長開票結果與封關前 30 天內各家選前民調對照，計算各家預測差距與方向是否正確。',
+                            ['2026 九合一', '民調準確度', '選舉民調', '台灣'], None),
+}
+
+
+def build_page(src, page, titles, asof_iso):
     key, url = page['key'], SITE + path_of(page['key'])
     t, d = html.escape(page['title'], quote=True), html.escape(page['desc'], quote=True)
     s = src
@@ -90,9 +184,10 @@ def build_page(src, page, titles):
     s = sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', s, 'canonical')
     init = ('<script>window.__INIT_ROUTE__=' + json.dumps(key) + ';window.__TITLES__='
             + json.dumps(titles, ensure_ascii=False) + ';</script>\n')
-    s = s.replace('</head>', init + '</head>', 1)
+    s = s.replace('</head>', init + json_ld(src, page, asof_iso) + '</head>', 1)
     # 預設顯示對應分頁，避免首頁閃一下
     s = sub(r'<section data-view="' + page['view'] + r'">', f'<section data-view="{page["view"]}" class="on">', s, 'section ' + page['view'])
+    s = wrap_other_views(s, page['view'])
     if page.get('sub'):
         s = sub(r'<div id="ebody" hidden data-sub="polls">', f'<div id="ebody" hidden data-sub="{page["sub"]}">', s, 'ebody')
     # 靜態 <a href="#…"> 換成乾淨路徑（JS 產生的連結由頁面程式處理）
@@ -122,7 +217,7 @@ def main():
         out = os.path.join(ROOT, *[x for x in page['key'].split('/') if x], 'index.html')
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, 'w', encoding='utf-8') as f:
-            f.write(build_page(src, page, titles))
+            f.write(build_page(src, page, titles, lastmod))
         made.append(out)
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
         f.write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')

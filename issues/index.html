@@ -895,6 +895,7 @@ window.GA_ON=/(^|\.)github\.io$|(^|\.)reali\.work$/.test(location.hostname);
 if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-0BNVQRPZYX';document.head.appendChild(g);gtag('js',new Date());gtag('config','G-0BNVQRPZYX',{send_page_view:false});}
 </script>
 <script>window.__INIT_ROUTE__="issues";window.__TITLES__={"": "民意目擊者 PollWitness｜台灣公開民調整理", "approval": "總統施政滿意度：各家民調走勢｜民意目擊者 PollWitness", "party": "政黨支持度：各家民調走勢｜民意目擊者 PollWitness", "election": "選舉民調總覽：2026 九合一與 2028 大選｜民意目擊者 PollWitness", "election/2026/results": "2026 九合一開票結果：22 縣市長版圖與議會席次｜民意目擊者 PollWitness", "election/2026/polls": "2026 六都市長選前民調對照｜民意目擊者 PollWitness", "election/2026/audit": "2026 六都選後開票檢驗：各家民調和開票差多少｜民意目擊者 PollWitness", "issues": "議題民調：國防、兩岸、能源、經濟與社會｜民意目擊者 PollWitness", "sources": "追蹤來源：各家民調機構｜民意目擊者 PollWitness", "about": "揭露聲明與方法｜民意目擊者 PollWitness"};</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pollwitness.reali.work/#org","name":"民意目擊者 PollWitness","alternateName":["民意目擊者","PollWitness"],"url":"https://pollwitness.reali.work/","logo":"https://pollwitness.reali.work/icon-512.png"},{"@type":"WebSite","@id":"https://pollwitness.reali.work/#website","name":"民意目擊者 PollWitness","alternateName":["民意目擊者","PollWitness"],"url":"https://pollwitness.reali.work/","inLanguage":"zh-Hant-TW","publisher":{"@id":"https://pollwitness.reali.work/#org"}},{"@type":"WebPage","@id":"https://pollwitness.reali.work/issues/#webpage","url":"https://pollwitness.reali.work/issues/","name":"議題民調：國防、兩岸、能源、經濟與社會｜民意目擊者 PollWitness","description":"台灣全國性議題民調整理，附題目原文、委託與執行單位；同一議題不同機構、不同問法並列比較。","inLanguage":"zh-Hant-TW","isPartOf":{"@id":"https://pollwitness.reali.work/#website"},"dateModified":"2026-11-29"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://pollwitness.reali.work/"},{"@type":"ListItem","position":2,"name":"議題民調","item":"https://pollwitness.reali.work/issues/"}]},{"@type":"Dataset","@id":"https://pollwitness.reali.work/issues/#dataset","name":"台灣全國性議題民調整理","description":"國防、兩岸、能源、經濟與民生、國會、司法、社會、外交等全國性議題的公開民調，附題目原文或報導轉述、委託與執行單位及原始出處。","url":"https://pollwitness.reali.work/issues/","keywords":["議題民調","民意調查","台灣"],"inLanguage":"zh-Hant-TW","isAccessibleForFree":true,"spatialCoverage":{"@type":"Place","name":"台灣"},"dateModified":"2026-11-29","creator":{"@id":"https://pollwitness.reali.work/#org"},"publisher":{"@id":"https://pollwitness.reali.work/#org"}}]}</script>
 </head>
 <body>
 <header>
@@ -912,7 +913,7 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
 
 <main class="wrap">
 <!-- 首頁 -->
-<section data-view="home">
+<section data-view="home"><template data-pw>
   <div class="hero split hhero">
     <div>
       <p class="eyebrow2">台灣公開民調整理站</p>
@@ -1018,10 +1019,10 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
   <h2>更新與更正紀錄</h2>
   <div class="card upl"><ol class="hlog" id="hlog"></ol><a class="lk2" href="/about/#changelog">看完整紀錄</a></div>
   </div>
-</section>
+</template></section>
 
 <!-- 施政滿意度 -->
-<section data-view="approval">
+<section data-view="approval"><template data-pw>
   <div class="hero split th"><div><p class="eyebrow2">施政滿意度・每月更新</p><h1 id="aph1"><span class="nw">總統執政</span><wbr><span class="nw"><span class="mark">滿意度與信任度</span></span><wbr><span class="nw">走勢</span></h1>
   <p class="lede">每月固定發布總統施政評價的有美麗島電子報、台灣民心調查和震傳媒三家。各家題目和執行公司不同，所以這裡先看<b>各家各自的數字</b>；需要一眼看大方向時，可切到「綜合參考線」。</p><div class="trust" id="tr-app"></div></div><svg class="hart" viewBox="0 0 360 240" role="img" aria-label="插圖：一個指向五成以上的滿意度量表"><defs><radialGradient id="ha-g"><stop offset="0" stop-color="#FFE58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFE58A" stop-opacity="0"/></radialGradient></defs><circle cx="236" cy="110" r="118" fill="url(#ha-g)"/>
 <path d="M68.1 191.9 A118 118 0 0 1 123.5 95.9" fill="none" stroke="#FFE58A" stroke-width="7" stroke-linecap="round"/>
@@ -1063,10 +1064,10 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
   <div id="premier"></div>
   <p class="meta" style="margin-top:24px">目前追蹤 <span id="srcn"></span> 個民調來源，完整清單見<a href="/sources/">「追蹤來源」</a>。</p>
   </div>
-</section>
+</template></section>
 
 <!-- 政黨支持度 -->
-<section data-view="party">
+<section data-view="party"><template data-pw>
   <div class="hero split th"><div><p class="eyebrow2">政黨支持度・全國・每月更新</p><h1 id="psh1"><span class="nw">台灣各政黨</span><wbr><span class="nw"><span class="mark">支持度與好感度</span></span><wbr><span class="nw">追蹤</span></h1>
   <p class="lede">「政黨支持度」問的是<b>你自己支持、認同哪一個政黨</b>，每人只能選一個，加上中立、未表態合計 100%。這和「喜好度／好感度」不同，後者是對每個政黨分別問喜不喜歡，同一個人可以同時喜歡兩個黨，各黨數字加起來不是 100%。</p><div class="trust" id="tr-ps"></div></div><svg class="hart" viewBox="0 0 360 240" role="img" aria-label="插圖：一張單選的政黨傾向問卷與分段長條"><defs><radialGradient id="hp-g"><stop offset="0" stop-color="#fdda5a" stop-opacity=".55"/><stop offset="1" stop-color="#fdda5a" stop-opacity="0"/></radialGradient></defs><circle cx="118" cy="96" r="112" fill="url(#hp-g)"/>
 <g transform="translate(44 22)"><rect class="dr" pathLength="1" width="188" height="150" rx="16" fill="#fff" stroke="#1d2127" stroke-width="1.8"/>
@@ -1112,10 +1113,10 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
   <div id="pfav"></div>
   <p class="meta">「淨好感」是同一份民調裡正面減負面，正數代表正面的人比較多；不是跨機構的平均。「較上月」照各家原文，和同一家的前一期比。</p>
   </div>
-</section>
+</template></section>
 
 <!-- 選舉 -->
-<section data-view="election">
+<section data-view="election"><template data-pw>
   <div class="enav" id="enav"><nav class="esw" id="esw" aria-label="選擇選舉"></nav></div>
   <div id="ehub" hidden></div>
   <div id="e28" hidden></div>
@@ -1180,7 +1181,7 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
     <div id="edeb"></div>
     </div>
   </div>
-</section>
+</template></section>
 
 <!-- 議題民調 -->
 <section data-view="issues" class="on">
@@ -1213,7 +1214,7 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
 </section>
 
 <!-- 來源 -->
-<section data-view="sources">
+<section data-view="sources"><template data-pw>
   <div class="hero split th"><div><p class="eyebrow2">追蹤來源・委託／規劃／執行分開記錄</p><h1><span class="nw">追蹤 <span id="srccount"></span> 個民調來源，</span><wbr><span class="mark nw">委託、規劃、</span><wbr><span class="mark nw">執行分開記錄</span></h1>
   <p class="lede">同一位學者可能幫不同媒體設計問卷，同一家民調公司也可能接不同單位的案子。所以每份民調都要分開記錄<b>委託出錢的是誰、問卷誰設計、電訪誰執行</b>，不能只寫一個「民調單位」。</p><div class="trust" id="tr-src"></div></div><svg class="hart" viewBox="0 0 360 240" role="img" aria-label="插圖：委託、設計、執行三個環節分開記錄"><defs><radialGradient id="hs-g"><stop offset="0" stop-color="#FFE58A" stop-opacity=".55"/><stop offset="1" stop-color="#FFE58A" stop-opacity="0"/></radialGradient></defs><circle cx="180" cy="104" r="120" fill="url(#hs-g)"/>
 <g fill="none" stroke="#1d2127" stroke-width="1.8" stroke-linecap="round"><path class="dr" pathLength="1" d="M98 138 C 122 138, 116 92, 140 92"/><path class="dr" pathLength="1" d="M220 92 C 244 92, 238 138, 262 138"/></g>
@@ -1248,10 +1249,10 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
   </div>
   <div class="xhd xt"><p class="meta" id="pires"></p><button type="button" class="xbtn" data-xcsv="pi"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7l3.2 3.2L11.2 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>下載 CSV</span></button></div>
   <div id="pibox"></div>
-</section>
+</template></section>
 
 <!-- 揭露聲明與方法 -->
-<section data-view="about">
+<section data-view="about"><template data-pw>
   <div class="hero split th"><div><p class="eyebrow2">揭露聲明與方法</p><h1>揭露聲明：<span class="mark nw">我們不做民調</span>，<span class="nw">只整理公開民調</span></h1>
   <p class="lede">點下方分區切換：關於本站、收錄規則、方法揭露、計算與呈現、常見問題、更正紀錄。規則對所有政黨、候選人一體適用。標「待填」處需由經營者確認。</p></div><svg class="hart" viewBox="0 0 360 240" role="img" aria-label="插圖：附檢核標記的方法文件"><defs><radialGradient id="hb-g"><stop offset="0" stop-color="#fdda5a" stop-opacity=".55"/><stop offset="1" stop-color="#fdda5a" stop-opacity="0"/></radialGradient></defs><circle cx="190" cy="112" r="118" fill="url(#hb-g)"/>
 <g transform="translate(96 18)"><rect class="dr" pathLength="1" width="142" height="186" rx="14" fill="#fff" stroke="#1d2127" stroke-width="1.8"/>
@@ -1307,7 +1308,7 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
    <ul id="srclist" class="meta" style="font-size:14px"></ul>
    <p class="meta" style="margin-top:20px">發布日期：待填・最後更新：<span class="asof">2026/11/20</span></p></section>
   </div></div>
-</section>
+</template></section>
 </main>
 <footer><div class="wrap ft"><p class="ponly" id="ponly"></p>
  <div class="fb"><a class="brand" href="/" aria-label="民意目擊者首頁"><svg width="28" height="28" viewBox="0 0 96 96" aria-hidden="true"><rect x="4" y="4" width="88" height="88" rx="24" fill="#1E2228"/><rect x="22" y="24" width="38" height="11" rx="5.5" fill="#FFFFFF"/><rect x="22" y="42.5" width="52" height="11" rx="5.5" fill="#FFD84D"/><rect x="22" y="61" width="27" height="11" rx="5.5" fill="#FFFFFF"/></svg><span class="bn">民意目擊者<em>PollWitness</em></span></a>
@@ -1321,6 +1322,8 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
 <div class="tip" id="tip"></div>
 
 <script>
+/* 公開版各分頁只把自己的區塊放在 HTML 裡，其他區塊包在 <template data-pw>；程式開始前先還原，讓渲染照舊 */
+document.querySelectorAll('section[data-view]>template[data-pw]').forEach(t=>t.replaceWith(t.content));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 展開區：高度與內容分開動 */
 function edToggle(row,on){if(!row)return;const td=row.firstElementChild;if(!td)return;
@@ -3086,12 +3089,15 @@ function setESub(v){esub=['audit','results'].includes(v)?v:'polls';const b=$('#e
 document.addEventListener('click',e=>{const x=e.target.closest('[data-esub]');if(!x)return;setESub(x.dataset.esub);setURL('election/2026/'+esub)});
 let gaLast='';
 function gaView(path){if(!window.GA_ON)return;const p='/'+String(path).replace(/^p\/.*/,'p').replace(/^(ab-|disclosure-sum).*/,'about');if(p===gaLast)return;gaLast=p;const cp=MP?(pathFor(p.slice(1))||p):location.pathname+p.slice(1);gtag('event','page_view',{page_title:document.title+'｜'+p,page_location:MP?location.origin+cp:location.origin+location.pathname+'#'+p.slice(1),page_path:cp})}
+/* 多頁模式：載入完成後，非目前分頁的區塊先收起（不留在頁面裡），切換時再接回；搜尋引擎看到的每頁只有自己的內容 */
+function attachView(v){const P=window.__PARK;if(!P||!P[v])return;const [ph,sec]=P[v];ph.replaceWith(sec);delete P[v]}
+function viewOf(raw){if(raw==='election'||raw.startsWith('election/'))return 'election';if(/^(changelog|ab-|disclosure)/.test(raw))return 'about';if(raw.startsWith('p/'))return {a:'approval',p:'party',i:'issues',e:'election'}[raw[2]]||'home';return VIEWS.includes(raw)?raw:'home'}
 function route(){
- const raw=curKey();let act=null,h=raw==='disclosure'?'about':raw;
+ const raw=curKey();attachView(viewOf(raw));let act=null,h=raw==='disclosure'?'about':raw;
  if(raw==='changelog'||/^(ab-|disclosure-sum$)/.test(raw)){h='about';act=()=>{const el=document.getElementById(raw);if(!el)return;const sec=el.closest('.abg');if(sec)showAb(sec.id);if(sec===el)showAb(sec.id,1);else el.scrollIntoView({block:'start'})}}
  if(raw.startsWith('p/')){const t=pollTarget(raw.slice(2));if(t){h=t[0];act=t[1]}else h='home'}
  if(raw==='election'||raw.startsWith('election/')){h='election';const seg=raw.split('/').slice(1);let ev=seg[0]||'hub';if(ev!=='hub'&&ev!=='2026'&&!E28[ev])ev='hub';if(ev==='2026'){const was=esub,s1=seg[1]||'';setESub(['audit','results','polls'].includes(s1)?s1:(s1?'polls':(e26state()==='已開票'?'results':'polls')));if(s1){const r=RACES.find(q=>q.id===s1);if(r){if(r!==race){race=r;emon='all';eorg=null;emOpen=null;eopen=new Set()}if(was==='audit')act=()=>{const st=document.querySelector('#ebody .estick');if(st)st.scrollIntoView({block:'start'})}}}}setEView(ev)}
- const v=VIEWS.includes(h)?h:'home';
+ const v=VIEWS.includes(h)?h:'home';attachView(v);
  gaView(raw||'home');
  const chg=curView&&curView!==v;if(chg)scrollTo(0,0);curView=v;
  document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
@@ -3194,6 +3200,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-xpng
 const nt=$('#notice');
 if(inBlackout()){nt.hidden=false;nt.firstElementChild.innerHTML='<b>選舉民調封關中</b>（11/18 00:00 至 11/28 16:00）：選舉區塊自動隱藏，施政滿意度與政黨支持度照常顯示。'}
 renderESw();renderLock();renderRace();route();placeENav();setNavh();
+if(MP)addEventListener('DOMContentLoaded',()=>{window.__PARK={};document.querySelectorAll('section[data-view]').forEach(sec=>{if(sec.classList.contains('on'))return;const ph=document.createElement('section');ph.dataset.view=sec.dataset.view;__PARK[sec.dataset.view]=[ph,sec];sec.replaceWith(ph)})})
 /* 封關自動解除：頁面開著跨過投票截止時，自動重畫選舉、首頁與公告；封關中每分鐘更新倒數 */
 if(inBlackout()){if(XS)setTimeout(()=>location.reload(),BLACKOUT.end-Date.now()+10*60*1000);const unlock=()=>{nt.hidden=true;renderESw();renderLock();renderRace();renderPI();renderHome();route()};
  const ms=BLACKOUT.end-Date.now()+1000;if(ms<2147483647)setTimeout(unlock,ms);
