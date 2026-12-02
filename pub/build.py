@@ -188,6 +188,9 @@ def build_page(src, page, titles, asof_iso):
     # 預設顯示對應分頁，避免首頁閃一下
     s = sub(r'<section data-view="' + page['view'] + r'">', f'<section data-view="{page["view"]}" class="on">', s, 'section ' + page['view'])
     s = wrap_other_views(s, page['view'])
+    # HTML 裡的整理日期同步為 ASOF（不跑 JS 的爬蟲也看到最新日期）
+    y, mo, d = asof_iso.split('-')
+    s = re.sub(r'(<span class="asof">)[^<]*(</span>)', rf'\g<1>{y}/{mo}/{d}\2', s)
     if page.get('sub'):
         s = sub(r'<div id="ebody" hidden data-sub="polls">', f'<div id="ebody" hidden data-sub="{page["sub"]}">', s, 'ebody')
     # 靜態 <a href="#…"> 換成乾淨路徑（JS 產生的連結由頁面程式處理）
