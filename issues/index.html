@@ -97,7 +97,7 @@ button{font:inherit;cursor:pointer}
 .ld{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
 .lg2{color:var(--ink3);font-size:13px}
 #trend .pt,#etl .pt{transition:opacity .12s}
-.etlhd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin:0 0 8px}.etlhd .meta{margin:0}.etllg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2)}.etllg span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}#etl .bo,#etl .tr{transition:opacity .15s}.etlfig{min-height:320px}.etlrg{display:none}#etl .eb{transition:opacity .15s}
+.etlorg{margin:0 0 8px}@media(max-width:640px){.etlorg{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.etlorg .chip{flex:none}}.etlhd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin:0 0 8px}.etlhd .meta{margin:0}.etllg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2)}.etllg span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}#etl .bo,#etl .tr{transition:opacity .15s}.etlfig{min-height:320px}.etlrg{display:none}#etl .eb{transition:opacity .15s}
 @media(max-width:640px){.etlfig{min-height:460px}.etlrg{display:inline-flex}.etlhd{gap:8px 12px}.etllg{gap:4px 12px;font-size:12px}.etllg span{gap:4px}}
 /* layout + cards */
 .grid2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -1160,7 +1160,7 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
     <div class="cands" id="cands"></div></div>
     <div class="band alt">
     <h2>整體走勢</h2>
-    <div class="panel" id="etl"><div class="etlhd"><p class="meta">依調查日期排列，每個點是一份民調</p><div class="etllg" id="etllg"></div><div class="seg etlrg" id="etlrg" role="group" aria-label="時間範圍"><button type="button" data-etl="3m" aria-pressed="true">近三個月</button><button type="button" data-etl="all" aria-pressed="false">全年</button></div><button type="button" class="xbtn xe" data-xpng="el"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7l3.2 3.2L11.2 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>下載圖片</span></button></div><div class="fig etlfig"><svg aria-label="依調查日期排列的選舉民調"></svg></div><p class="meta cnote" id="etlnote"></p><button type="button" class="morebtn" data-more="etlnote" hidden>看完整說明</button><p class="srcline" id="etlsrc"></p></div>
+    <div class="panel" id="etl"><div class="etlhd"><p class="meta">依調查日期排列，每個點是一份民調</p><div class="etllg" id="etllg"></div><div class="seg etltr" id="etltr" role="group" aria-label="趨勢線" hidden><button type="button" data-etltr="on" aria-pressed="false">顯示趨勢線</button><button type="button" data-etltr="off" aria-pressed="true">只看各家</button></div><div class="seg etlrg" id="etlrg" role="group" aria-label="時間範圍"><button type="button" data-etl="3m" aria-pressed="true">近三個月</button><button type="button" data-etl="all" aria-pressed="false">全年</button></div><button type="button" class="xbtn xe" data-xpng="el"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7l3.2 3.2L11.2 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>下載圖片</span></button></div><div class="chips etlorg" id="etlorg" role="group" aria-label="只看一家機構"></div><div class="fig etlfig"><svg aria-label="依調查日期排列的選舉民調"></svg></div><p class="meta cnote" id="etlnote"></p><button type="button" class="morebtn" data-more="etlnote" hidden>看完整說明</button><p class="srcline" id="etlsrc"></p></div>
     </div>
     <div class="band">
     <h2 id="esh">近期摘要</h2>
@@ -1690,7 +1690,7 @@ function panel(svg,o){
  ov.addEventListener('pointermove',move);ov.addEventListener('pointerdown',move);ov.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')clr()});svg._clr=clr;
 }
 
-function highlight(svg,k){svg.querySelectorAll('.pt').forEach(e=>e.style.opacity=(k==null||e.dataset.k===k)?'':'.12');svg.querySelectorAll('.hl').forEach(e=>e.style.opacity=(k!=null&&e.dataset.k===k)?'1':'0');svg.querySelectorAll('.tr').forEach(e=>e.style.opacity=k==null?'':'.25');svg.querySelectorAll('.bo').forEach(e=>e.style.opacity=k==null?'':'.3');svg.querySelectorAll('.pt').forEach(e=>{const b=e.querySelector('.eb');if(b)b.style.opacity=(k!=null&&e.dataset.k===k)?'.35':''})}
+function highlight(svg,k){svg.querySelectorAll('.pt').forEach(e=>e.style.opacity=(k==null||e.dataset.k===k)?'':'.12');svg.querySelectorAll('.hl').forEach(e=>{const on=k!=null&&e.dataset.k===k;e.style.opacity=on?'1':(e.dataset.base?(k==null?'':'.1'):'0');if(e.dataset.base)e.style.strokeWidth=on?'2.5':''});svg.querySelectorAll('.tr').forEach(e=>e.style.opacity=k==null?'':'.25');svg.querySelectorAll('.bo').forEach(e=>e.style.opacity=k==null?'':'.3');svg.querySelectorAll('.pt').forEach(e=>{const b=e.querySelector('.eb');if(b)b.style.opacity=(k!=null&&e.dataset.k===k)?'.35':''})}
 const LATEST=[
  {k:'mf',who:'美麗島電子報 10 月國政民調',sat:[50.1,40.7],trust:[51.7,37.8],meta:'調查 10/27–10/29 · 市話 720＋手機 484，共 1,204 人 · 誤差 ±2.82% · 美麗島電子報出資，趨勢民意調查公司執行',url:'https://www.my-formosa.com.tw/DOC_230543.htm'},
  {k:'tw',who:'台灣民心調查 10 月',sat:[52.2,37.6],trust:[53.0,35.4],meta:'調查 10/20–10/22 · 電話訪問 1,075 人 · 誤差 ±3.0% · 戴立安委託，畢肯市場研究公司執行',url:'https://drive.google.com/file/d/1y2salFm1hKhxszI1wWjOYKgzBTXNqLVC/view'}
@@ -1918,7 +1918,7 @@ const RACES=[
   {who:'新頭殼（山水民意執行）',d:'01/29–01/30',m:'市話',n:1083,moe:2.98,und:23.8,v:[43.9,32.3],url:'https://newtalk.tw/news/view/2026-02-02/1017969'},
   {who:'ETtoday 民調雲',d:'01/14–01/16',m:'未載明（民調雲多為網路問卷）',n:1078,moe:2.98,und:11.9,v:[37.7,44.0],url:'https://www.ettoday.net/news/20260119/3103373.htm'}]}
 ];
-let etlAll=false;let race=RACES[0],emon='all',eorg=null,emOpen=null,eopen=new Set();
+let etlAll=false,etlTrend=false;let race=RACES[0],emon='all',eorg=null,emOpen=null,eopen=new Set();
 function eTitle(){const w=$('#ewater');if(w)w.hidden=!inBlackout();if(Date.now()>=BLACKOUT.end){let has=false;try{has=Object.keys(RESULTS).length>0}catch(e){}const t=$('#etitle');if(t)t.innerHTML=has?'<span class="nw">六都市長：</span><wbr><span class="nw">選前民調與開票對照</span>':'<span class="nw">六都市長：</span><wbr><span class="nw">選前公開民調對照</span>';const e=$('#eeyebrow');if(e)e.textContent=has?'選舉民調・六都市長・已開票':'選舉民調・六都市長・投票已結束'}}
 /* ---------- 選舉總覽與 2028 場次 ---------- */
 let eview='hub';
@@ -1993,29 +1993,32 @@ function smoothBW(pts,ts,hmin){ /* 每個時間點先取「第三近民調距離
 function kAt(pts,t,h){let sw=0,sv=0;for(const [x,v] of pts){const w=Math.exp(-.5*((t-x)/h)**2);sw+=w;sv+=w*v}const mu=sv/sw;let ss=0;for(const [x,v] of pts){const w=Math.exp(-.5*((t-x)/h)**2);ss+=w*(v-mu)**2}return {mu,sd:Math.sqrt(ss/sw),h}}
 function drawTimeline(){if(XS)return;
  const s=etlSvg,W=s.clientWidth,H=s.clientHeight;if(!W||$('#ebody').hidden)return;
- const narrow=W<520,m={l:34,r:narrow?72:96,t:narrow?24:16,b:30};
+ let RSx=null;try{RSx=RESULTS[race.id]||null}catch(e){}
+ const narrow=W<520,m={l:34,r:narrow?(RSx?76:72):(RSx?124:96),t:narrow?24:16,b:30};
  const span=d=>d.split('–').map(doy);
  const dated=race.polls.filter(p=>p.d),und=race.polls.length-dated.length;
- $('#etlnote').innerHTML=(dated.length?'每份民調依調查期間中點排列，直線為誤差範圍（公布值，或依樣本數推算）。'+(narrow?'點一下任一點，會顯示它的誤差範圍、連起同一家機構的歷次結果，並列出附近的幾份。':'滑過任一點，會連起同一家機構的歷次結果；點很密的地方，會一次列出附近的幾份。'):'')+(und?` 另有 <b>${und}</b> 份民調沒有載明調查日期，無法放上時間軸，請見下方明細。`:'');
+ $('#etlnote').innerHTML=(dated.length?'每份民調依調查期間中點排列，直線為誤差範圍（公布值，或依樣本數推算）。<b>細線</b>把同一家機構的歷次結果連起來，不同機構不相連；上方選一家機構，就只加粗那一家。'+(narrow?'點一下任一點，會顯示它的誤差範圍並列出附近的幾份。':'滑過任一點，會加粗同一家機構的連線；點很密的地方，會一次列出附近的幾份。'):'')+(und?` 另有 <b>${und}</b> 份民調沒有載明調查日期，無法放上時間軸，請見下方明細。`:'');
  if(!dated.length){$('#etllg').innerHTML='';s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="16" fill="var(--ink2)">這場選舉的公開民調都沒有載明調查日期，無法依時間排列</text>`;return}
  const mids=dated.map(p=>{const [a,b]=span(p.d);return (a+b)/2}),vote=doy('11-28'),bo=doy('11-18');
  const z0=doy('09-01')-3,zoom=narrow&&!etlAll&&mids.some(t=>t>=z0)&&mids.some(t=>t<z0);
  const first=Math.min(...mids)-6,fm=new Date(Date.UTC(2026,0,1)+first*864e5).getUTCMonth()+1,t0=zoom?z0:doy(fm+'-01')-2,t1=vote+3;
  const rg=$('#etlrg');if(rg){rg.style.visibility=narrow&&mids.some(t=>t<z0)&&mids.some(t=>t>=z0)?'':'hidden';rg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.etl==='all')===!zoom)))}
  if(zoom)$('#etlnote').innerHTML+=' 目前只顯示 9 月以後，切到「全年」可看完整期間；參考趨勢仍用全部民調計算。';
- const vs=dated.filter((p,j)=>mids[j]>=t0).flatMap(p=>p.v),lo=Math.max(0,Math.floor((Math.min(...vs)-8)/5)*5),hi=Math.min(80,Math.ceil((Math.max(...vs)+8)/5)*5);
+ let RS=null;try{RS=RESULTS[race.id]||null}catch(e){}
+ const vs=[...dated.filter((p,j)=>mids[j]>=t0).flatMap(p=>p.v),...(RS?[RS.a,RS.b]:[])],lo=Math.max(0,Math.floor((Math.min(...vs)-8)/5)*5),hi=Math.min(80,Math.ceil((Math.max(...vs)+8)/5)*5);
  const x=t=>m.l+(t-t0)/(t1-t0)*(W-m.l-m.r), y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
- let g=`<g class="bo"><rect x="${x(bo)}" y="${narrow?2:m.t}" width="${x(vote)-x(bo)}" height="${narrow?H-24:H-m.t-m.b}" fill="#fff3c4" opacity=".7"/><text x="${narrow?x(bo)-4:(x(bo)+x(vote))/2}" y="${m.t+14}" text-anchor="${narrow?'end':'middle'}" font-size="12" fill="#8a6d00">封關</text></g>`;
+ let g=`<defs><pattern id="etlhz" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F3EFE8"/><rect width="2" height="6" fill="#E2DCD2"/></pattern></defs><g class="bo"><rect x="${x(bo)}" y="${narrow?2:m.t}" width="${x(vote)-x(bo)}" height="${narrow?H-24:H-m.t-m.b}" fill="url(#etlhz)"/><text x="${narrow?x(bo)-4:(x(bo)+x(vote))/2}" y="${m.t+14}" text-anchor="${narrow?'end':'middle'}" font-size="12" fill="var(--ink3)">封關</text></g>`;
  for(let v=lo;v<=hi;v+=5)if(v%10===0||hi-lo<=20)g+=`<line x1="${m.l}" x2="${x(vote)}" y1="${y(v)}" y2="${y(v)}" stroke="#edf0f4"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--ink3)">${v}%</text>`;
  g+=`<line x1="${x(vote)}" x2="${x(vote)}" y1="${narrow?2:m.t}" y2="${narrow?H-22:H-m.b}" stroke="var(--ink)" stroke-width="1.5"/><text x="${x(vote)+(narrow?12:4)}" y="${H-8}" font-size="12" font-weight="600" fill="var(--ink)">投票日</text>`;
  for(let mo=1;mo<=12;mo++){const t=doy(mo+'-01');if(t<t0||t>t1||x(t)+14>x(vote)||(narrow&&!zoom&&mo%2===0))continue;g+=`<text x="${x(t)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--ink3)">${mo}月</text>`}
  // 參考趨勢：電話民調（排除陣營委託、網路問卷）≥6 份、≥3 家才畫
  const elig=dated.filter(p=>!p.pc&&p.m!=='網路問卷'),eligMid=elig.map(p=>mids[dated.indexOf(p)]);
  const okTrend=elig.length>=6&&new Set(elig.map(p=>p.who.replace(/（.*$/,''))).size>=3;
- race._trend=okTrend;
+ race._trend=okTrend;const showTrend=okTrend&&etlTrend;
+ {const tg=$('#etltr');if(tg){tg.hidden=!okTrend;tg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.etltr==='on')===etlTrend)))}}
  g+=`<clipPath id="etlclip"><rect x="${m.l-6}" y="0" width="${x(vote)-m.l+6}" height="${H}"/></clipPath><g clip-path="url(#etlclip)">`;
  const tEnd=[];let hasGap=false;
- if(okTrend){const a0=Math.min(...eligMid),a1=Math.min(Math.max(...eligMid),bo),ts=[];for(let t=a0;t<a1;t+=2)ts.push(t);ts.push(a1);
+ if(showTrend){const a0=Math.min(...eligMid),a1=Math.min(Math.max(...eligMid),bo),ts=[];for(let t=a0;t<a1;t+=2)ts.push(t);ts.push(a1);
   const gapAt=t=>Math.min(...eligMid.map(u=>Math.abs(u-t)))>10; /* 離最近一份符合條件的民調超過 10 天＝空窗 */
   race.c.forEach(([n,pt],i)=>{const c=P[pt].c,pts=elig.map((p,j)=>[eligMid[j],p.v[i]]),hs=smoothBW(pts,ts,21);
    const K=ts.map((t,j)=>kAt(pts,t,hs[j])),XY=(t,v)=>x(t).toFixed(1)+','+y(v).toFixed(1);
@@ -2031,24 +2034,26 @@ function drawTimeline(){if(XS)return;
  // 同一家機構的連線（滑過才顯示）
  const byWho={};dated.forEach((p,j)=>(byWho[p.who]=byWho[p.who]||[]).push(j));
  Object.entries(byWho).forEach(([w,arr])=>{if(arr.length<2)return;arr.sort((a,b)=>mids[a]-mids[b]);
-  race.c.forEach(([n,pt],i)=>{g+=`<polyline class="hl" data-k="${w}" points="${arr.map(j=>pos[j][i].map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${P[pt].c}" stroke-width="1.5" stroke-dasharray="4 3" opacity="0" style="pointer-events:none;transition:opacity .15s"/>`})});
+  race.c.forEach(([n,pt],i)=>{g+=`<polyline class="hl" data-k="${w}" data-base="1" points="${arr.map(j=>pos[j][i].map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${P[pt].c}" stroke-width="1.2" stroke-linejoin="round" opacity="${showTrend?.18:.32}" style="pointer-events:none;transition:opacity .15s"/>`})});
  const ends=[];let latest=null;
  dated.forEach((p,pi)=>{const mid=mids[pi],e=moeOf(p),web=p.m==='網路問卷';if(!latest||mid>latest.mid)latest={p,mid,pi};
   race.c.forEach(([n,pt],i)=>{const c=P[pt].c,[xo,yy]=pos[pi][i],v=p.v[i];
    g+=`<g class="pt" data-k="${p.who}" data-ty="${web?'web':'tel'}${p.pc?' pc':''}">`+(e?`<line class="eb" x1="${xo}" x2="${xo}" y1="${y(v+e[0])}" y2="${y(v-e[0])}" stroke="${c}" stroke-width="1.6" opacity="${narrow?0:.28}" stroke-linecap="round"/>`:'')+`<circle cx="${xo}" cy="${yy}" r="${narrow?3:4}" fill="${web?'#fff':c}" fill-opacity="${web?1:.72}" stroke="${web?c:'#fff'}" stroke-width="${web?2.5:1.5}"/>`+(p.pc?`<circle cx="${xo}" cy="${yy}" r="${narrow?7:8.5}" fill="none" stroke="#b4322a" stroke-width="1.2" stroke-dasharray="2 2"/>`:'')+`<circle class="hit" cx="${xo}" cy="${yy}" r="12" fill="transparent" data-p="${race.polls.indexOf(p)}" data-c="${i}" data-pi="${pi}"/></g>`})});
  g+='</g>';
+ if(RS)race.c.forEach(([n,pt],i)=>{const v=i?RS.b:RS.a,yy=y(v),xv=x(vote),c=P[pt].c;g+=`<g class="rs"><line x1="${m.l}" x2="${xv}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-dasharray="2 4" opacity=".5"/><path d="M${xv} ${yy-7}L${xv+7} ${yy}L${xv} ${yy+7}L${xv-7} ${yy}Z" fill="${c}" stroke="#fff" stroke-width="1.5"/></g>`});
  // 線尾標籤：一律放在投票日線右側的空白處，用細虛線連回線尾
- const lx=x(vote)+(narrow?12:6),fmt=(n,v)=>narrow?v:`${n} ${v}`;
- if(okTrend&&tEnd.length===2)race.c.forEach(([n,pt],i)=>ends.push({y:tEnd[i].y,fx:tEnd[i].x,t:fmt(n,tEnd[i].mu.toFixed(1)),c:P[pt].t,lc:P[pt].c}));
+ const lx=x(vote)+(RS?12:(narrow?12:6)),fmt=(n,v)=>narrow?v:`${n} ${v}`;
+ if(RS)race.c.forEach(([n,pt],i)=>{const v=i?RS.b:RS.a;ends.push({y:y(v),fx:x(vote)+7,t:fmt(n,v.toFixed(1))+(narrow?'':' 開票'),c:P[pt].t,lc:P[pt].c})});
+ else if(showTrend&&tEnd.length===2)race.c.forEach(([n,pt],i)=>ends.push({y:tEnd[i].y,fx:tEnd[i].x,t:fmt(n,tEnd[i].mu.toFixed(1)),c:P[pt].t,lc:P[pt].c}));
  else if(latest)race.c.forEach(([n,pt],i)=>{const v=latest.p.v[i];ends.push({y:pos[latest.pi][i][1],fx:pos[latest.pi][i][0]+6,t:fmt(n,latest.p.int?v:v.toFixed(latest.p.dec||1)),c:P[pt].t,lc:P[pt].c})});
  ends.forEach(L=>L.ly=L.y);ends.sort((a,b)=>a.ly-b.ly);for(let i=1;i<ends.length;i++)if(ends[i].ly-ends[i-1].ly<16)ends[i].ly=ends[i-1].ly+16;
  ends.forEach(L=>g+=`<polyline points="${L.fx.toFixed(1)},${L.y.toFixed(1)} ${(lx-4).toFixed(1)},${L.ly.toFixed(1)}" fill="none" stroke="${L.lc}" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/><text x="${lx}" y="${L.ly+4}" font-size="12" font-weight="700" fill="${L.c}" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">${L.t}</text>`);
  s.innerHTML=g;
  // 圖例
  const ink='var(--ink2)';
- $('#etllg').innerHTML=`<button type="button" class="lgb" data-ety="tel" aria-pressed="false" title="只看電話民調（再點一次恢復）"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="${ink}" fill-opacity=".72"/></svg>${narrow?'電話':'電話民調'}</button><button type="button" class="lgb" data-ety="web" aria-pressed="false" title="只看網路問卷（再點一次恢復）"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="3.8" fill="#fff" stroke="${ink}" stroke-width="2"/></svg>${narrow?'網路':'網路問卷'+(okTrend?'（不計入趨勢）':'')}</button><button type="button" class="lgb" data-ety="pc" aria-pressed="false" title="只看陣營委託（再點一次恢復）"><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="${ink}" fill-opacity=".72"/><circle cx="10" cy="10" r="8.5" fill="none" stroke="#b4322a" stroke-width="1.2" stroke-dasharray="2 2"/></svg>${narrow?'陣營':'陣營委託'+(okTrend?'（不計入趨勢）':'')}</button>`+(okTrend?`<span><svg width="24" height="12" aria-hidden="true"><rect x="0" y="1" width="24" height="10" rx="3" fill="${ink}" opacity=".14"/><line x1="2" x2="22" y1="6" y2="6" stroke="${ink}" stroke-width="3" stroke-linecap="round"/></svg>${narrow?'趨勢':'參考趨勢・淡帶為各家分歧'}</span>`+(hasGap?`<span><svg width="24" height="12" aria-hidden="true"><line x1="2" x2="22" y1="6" y2="6" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7" opacity=".6"/></svg>${narrow?'空窗':'空窗期（前後沒有民調）'}</span>`:''):'');
- $('#etlnote').innerHTML+=okTrend?' <br><b>粗線</b>為參考趨勢：只用電話（含混合）民調、排除陣營委託與網路問卷，各家等權的高斯加權平均；計算範圍至少 21 天，民調較少的時段會逐步放寬，色帶也跟著變寬。<b>淡色帶</b>是各家結果的分歧程度（加權標準差），不是誤差範圍，也不是預測。'+(hasGap?'<b>點狀虛線</b>是前後 10 天以上沒有符合條件民調的空窗期，只是把兩端接起來，不代表那段期間民意有變化。':'')+'投票日線右側的數字是參考趨勢在最後一份符合條件民調時的數值，不是任何一份民調。':` <br>這場選舉符合條件的電話民調不足（需至少 6 份、3 家機構，目前 ${elig.length} 份），不畫趨勢線，只列出各份結果；投票日線右側的數字是最新一份民調（${latest?latest.p.who:''}，${latest?latest.p.d:''}）。`;
- if($('#etlsrc'))$('#etlsrc').innerHTML=srcLine([...new Set(race.polls.map(p=>p.who.replace(/（.*$/,'')))],'黃色區塊是封關期間（11/18 起到 11/28 投票截止），依法不得發布新民調；黑線是投票日 11/28。參考趨勢只算到最後一份符合條件的民調。');
+ $('#etllg').innerHTML=`<button type="button" class="lgb" data-ety="tel" aria-pressed="false" title="只看電話民調（再點一次恢復）"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4" fill="${ink}" fill-opacity=".72"/></svg>${narrow?'電話':'電話民調'}</button><button type="button" class="lgb" data-ety="web" aria-pressed="false" title="只看網路問卷（再點一次恢復）"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="3.8" fill="#fff" stroke="${ink}" stroke-width="2"/></svg>${narrow?'網路':'網路問卷'+(showTrend?'（不計入趨勢）':'')}</button><button type="button" class="lgb" data-ety="pc" aria-pressed="false" title="只看陣營委託（再點一次恢復）"><svg width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="${ink}" fill-opacity=".72"/><circle cx="10" cy="10" r="8.5" fill="none" stroke="#b4322a" stroke-width="1.2" stroke-dasharray="2 2"/></svg>${narrow?'陣營':'陣營委託'+(showTrend?'（不計入趨勢）':'')}</button>`+`<span><svg width="24" height="12" aria-hidden="true"><polyline points="2,9 12,4 22,7" fill="none" stroke="${ink}" stroke-width="1.5"/></svg>${narrow?'同一家連線':'細線＝同一家機構前後連線'}</span>`+(RS?`<span><svg width="14" height="14" aria-hidden="true"><path d="M7 1L13 7L7 13L1 7Z" fill="${ink}"/></svg>${narrow?'開票':'菱形＝開票結果'}</span>`:'')+(showTrend?`<span><svg width="24" height="12" aria-hidden="true"><rect x="0" y="1" width="24" height="10" rx="3" fill="${ink}" opacity=".14"/><line x1="2" x2="22" y1="6" y2="6" stroke="${ink}" stroke-width="3" stroke-linecap="round"/></svg>${narrow?'趨勢':'參考趨勢・淡帶為各家分歧'}</span>`+(hasGap?`<span><svg width="24" height="12" aria-hidden="true"><line x1="2" x2="22" y1="6" y2="6" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7" opacity=".6"/></svg>${narrow?'空窗':'空窗期（前後沒有民調）'}</span>`:''):'');
+ $('#etlnote').innerHTML+=(RS?` 投票日線上的<b>菱形</b>是開票結果（${RS.src||'中選會'}），虛線拉回整段時間，方便和各份民調對照；民調數字含未表態者，和得票率的計算基礎不同。`:'')+(okTrend&&!showTrend?' <br>上方「顯示趨勢線」可加上參考趨勢（只用電話民調、排除陣營委託與網路問卷）。':'')+(showTrend?' <br><b>粗線</b>為參考趨勢：只用電話（含混合）民調、排除陣營委託與網路問卷，各家等權的高斯加權平均；計算範圍至少 21 天，民調較少的時段會逐步放寬，色帶也跟著變寬。<b>淡色帶</b>是各家結果的分歧程度（加權標準差），不是誤差範圍，也不是預測。'+(hasGap?'<b>點狀虛線</b>是前後 10 天以上沒有符合條件民調的空窗期，只是把兩端接起來，不代表那段期間民意有變化。':'')+''+(RS?'投票日線右側的數字是開票結果。':'投票日線右側的數字是參考趨勢在最後一份符合條件民調時的數值，不是任何一份民調。'):okTrend?'':(` <br>這場選舉符合條件的電話民調不足（需至少 6 份、3 家機構，目前 ${elig.length} 份），不畫趨勢線，只列出各份結果`+(RS?'。':`；投票日線右側的數字是最新一份民調（${latest?latest.p.who:''}，${latest?latest.p.d:''}）。`)));
+ if($('#etlsrc'))$('#etlsrc').innerHTML=srcLine([...new Set(race.polls.map(p=>p.who.replace(/（.*$/,'')))],'斜紋區塊是封關期間（11/18 起到 11/28 投票截止），依法不得發布新民調；黑線是投票日 11/28。參考趨勢只算到最後一份符合條件的民調。');
  const f=(p,v)=>p.int?v:v.toFixed(p.dec||1);
  const one=(p,near)=>tipCard(tesc(p.who),`調查 ${p.d}・${p.m||'方式未載明'}`,race.c.map(([nn,pt],i)=>({n:nn,c:P[pt].c,v:p.v[i],t:f(p,p.v[i])})),tfoot(p,[p.m==='網路問卷'?'網路問卷，非隨機抽樣':'',p.pc?'陣營委託：'+p.pc:'',p.sec?'數字取自彙整報導，原始發布待核':''].filter(Boolean).join('<br>'))+(near||''));
  s.querySelectorAll('.hit').forEach(h=>{const p=race.polls[+h.dataset.p],ci=+h.dataset.c,[hx,hy]=pos[+h.dataset.pi][ci];
@@ -2059,9 +2064,11 @@ function drawTimeline(){if(XS)return;
   h.addEventListener('mousemove',ev=>showTip(ev,html));
   h.addEventListener('mouseleave',()=>{highlight(s,eorg);hideTip()})});
  if(eorg)highlight(s,eorg);
+ {const cnt=new Map();dated.forEach(p=>cnt.set(p.who,(cnt.get(p.who)||0)+1));const oc=$('#etlorg');if(oc)oc.innerHTML=`<button type="button" class="chip" data-eorgc="" aria-pressed="${!eorg}">全部機構<span class="cn">${dated.length}</span></button>`+[...cnt].sort((a,b)=>b[1]-a[1]).map(([w,n])=>`<button type="button" class="chip" data-eorgc="${tesc(w)}" aria-pressed="${eorg===w}">${tesc(w.replace(/（.*$/,''))}<span class="cn">${n}</span></button>`).join('')}
  etyApply();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#etlrg button');if(!b)return;etlAll=b.dataset.etl==='all';drawTimeline()});
+document.addEventListener('click',e=>{const b=e.target.closest('#etltr button');if(b){etlTrend=b.dataset.etltr==='on';drawTimeline();return}const o=e.target.closest('#etlorg [data-eorgc]');if(o){eorg=o.dataset.eorgc||null;renderRace()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;const n=document.getElementById(b.dataset.more),o=n.classList.toggle('open');b.textContent=o?'收起說明':'看完整說明'});
 {const chk=()=>document.querySelectorAll('.morebtn').forEach(b=>{const n=document.getElementById(b.dataset.more);if(!n)return;if(n.classList.contains('open')){b.hidden=false;return}b.hidden=!(n.scrollHeight>n.clientHeight+2)});
  const mo=new MutationObserver(()=>requestAnimationFrame(chk));['tnote','psnote','etlnote'].forEach(i=>{const n=document.getElementById(i);if(n)mo.observe(n,{childList:true,characterData:true,subtree:true})});addEventListener('resize',chk);setTimeout(chk,300);document.addEventListener('pwview',chk);addEventListener('hashchange',()=>setTimeout(chk,120))}
@@ -2629,6 +2636,7 @@ renderTrust();
 
 /* ---------- 更新與更正紀錄 ---------- */
 const LOG=[
+ {d:'2026/12/02',k:'網站',t:'選前民調',x:'六都民調走勢圖改版：同一家機構的歷次結果連成細線（不同機構不相連），上方可選一家機構加粗；圖尾加上開票結果菱形；參考趨勢線改為可開關；封關期間改用斜紋。'},
  {d:'2026/12/02',k:'網站',t:'選後檢驗',x:'各市差距長條加上互動：滑過（手機點一下）看該份民調的調查日期、方式、樣本與兩人支持度；可下載圖片與 CSV。「哪一家最接近開票」表可下載 CSV。'},
  {d:'2026/12/02',k:'網站',t:'全站',x:'正式上線：頁首改為正式版，方法頁補上發布日期 2026/11/25；公開版各分頁加入結構化資料，方便搜尋引擎辨識。'},
  {d:'2026/11/29',k:'網站',t:'選舉民調',x:'縣市議員席次圖加上互動：滑過年份看各黨席次與增減、點圖例只看單一政黨、可下載圖片；六都過半表擴充為 22 縣市議會表（依地區排列，可下載 CSV）。'},
@@ -3246,7 +3254,7 @@ const XPNG={
   const R=L.R,res=`開票：${L.A[0]} ${fx(R.a)}%、${L.B[0]} ${fx(R.b)}%，${L.al?`${(L.al>0?L.A:L.B)[0]}領先 ${fx(Math.abs(L.al))} 點`:'兩人得票率相同'}。`;
   return [host,`${L.r.name}長：各家最後一份民調和開票差幾點`,res+'長條從 0 起算，越長越不準；斜紋＝網路問卷，紅虛線框＝陣營委託'+(L.rank&&L.nRecent?'；1、2、3 是最接近開票的三家。':'。'),`選後檢驗_${L.r.name}`,null,[...xuniq(L.list.map(x=>x.p.who)),(R.src||'中選會')]]},
  cs:()=>[$('#csfig'),'22 縣市議員各黨席次・2014–2026','每四年一屆；2026 依中選會各選區當選標示加總，2014–2022 為各屆選舉結果。','縣市議員席次_歷屆',xleg($('#cslg')),['中選會']],
- el:()=>{const all=$('#etlrg [data-etl="all"]')?.getAttribute('aria-pressed')==='true';return [$('#etl .etlfig'),`${race.name}長選舉民調・整體走勢${all?'（全年）':''}`,'每個點是一份民調，直線為誤差範圍；空心點為網路問卷。各家方法不同，參考趨勢不是預測。',`${race.name}長選舉民調_走勢`,xleg($('#etllg')),xuniq(race.polls.map(p=>p.who))]}};
+ el:()=>{const all=$('#etlrg [data-etl="all"]')?.getAttribute('aria-pressed')==='true';return [$('#etl .etlfig'),`${race.name}長選舉民調・整體走勢${all?'（全年）':''}`,'每個點是一份民調，直線為誤差範圍；空心點為網路問卷；細線連起同一家機構的歷次結果，不同機構不相連'+(eorg?`；加粗的是${eorg.replace(/（.*$/,'')}`:'')+((()=>{try{return RESULTS[race.id]}catch(e){}})()?'；菱形是開票結果':'')+'。各家方法不同'+(etlTrend?'，參考趨勢不是預測':'')+'。',`${race.name}長選舉民調_走勢${eorg?'_'+eorg.replace(/（.*$/,''):''}`,xleg($('#etllg')),xuniq(race.polls.map(p=>p.who))]}};
 /* CSV */
 const xq=v=>{v=v==null?'':String(v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 const xcsv=(head,rows)=>'﻿'+[head,...rows].map(r=>r.map(xq).join(',')).join('\r\n');
