@@ -1125,7 +1125,7 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
   <div id="elock"></div>
   <div id="ebody" hidden data-sub="polls">
     <div class="esub"><div class="seg" role="group" aria-label="2026 九合一：選擇內容"><button type="button" data-esub="results" aria-pressed="false">開票結果</button><button type="button" data-esub="polls" aria-pressed="true"><span class="lf">選前民調對照</span><span class="ls" aria-hidden="true">選前民調</span></button><button type="button" data-esub="audit" aria-pressed="false"><span class="lf">選後開票檢驗</span><span class="ls" aria-hidden="true">選後檢驗</span><span class="esubt" id="esubt">11/28 開票後更新</span></button></div></div>
-    <div class="water" id="ewater">內部預覽：選舉民調封關期間（2026/11/18 00:00 至 11/28 16:00），以下內容<b>不得對外分享、轉傳或截圖發布</b>。</div>
+    <div class="water" id="ewater" hidden>內部預覽：選舉民調封關期間（2026/11/18 00:00 至 11/28 16:00），以下內容<b>不得對外分享、轉傳或截圖發布</b>。</div>
     <div class="hero split th"><div>
     <p class="eyebrow2 res">開票結果・中選會計票資料</p><h1 class="res" id="resh1">2026 九合一開票結果</h1><p class="lede res" id="reslede"></p>
     <p class="eyebrow2 aud" id="eaeb">選後檢驗・開票後更新</p><h1 class="aud"><span class="nw">各家最後一份民調，</span><wbr><span class="nw">和開票差多少</span></h1><p class="lede aud">每家機構只取投票日前最後公布的一份，和開票結果比「領先幅度」差了幾個百分點。<b>差得少不代表比較好</b>：調查時間離投票日越遠，本來就越可能和結果不同。</p>
@@ -1373,15 +1373,10 @@ new MutationObserver(queuePills).observe(document.body,{subtree:true,childList:t
 
 /* 第二批：大數字往上跳、百格圖波浪、插畫星光與漂浮 */
 function initMotion2(){if(RM||!('IntersectionObserver' in window))return;
- const NUM=/^(\d+(?:\.\d+)?)(%?)$/,ease=t=>1-Math.pow(1-t,4);
- const count=el=>{const fin=el.textContent.trim(),m=fin.match(NUM);if(!m)return;const to=+m[1],dp=(m[1].split('.')[1]||'').length,w=el.getBoundingClientRect().width;el.style.minWidth=w+'px';const t0=performance.now(),D=to>=100?1000:850;
-  const tn=el.firstChild&&el.firstChild.nodeType===3&&el.childNodes.length===1?el.firstChild:null;if(!tn)return;
-  (function f(now){const p=Math.min(1,(now-t0)/D);tn.nodeValue=p<1?(to*ease(p)).toFixed(dp)+m[2]:fin;if(p<1)requestAnimationFrame(f);else el.style.minWidth=''})(t0)};
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);if(t.classList.contains('wf'))t.classList.add('in');else count(t)}),{rootMargin:'0px 0px -8% 0px',threshold:.2});
- const CNT='.hstats b,#latest .big,.kv3 .big,.wfl b,.trust b';
+ /* 2026/12/07：拿掉大數字從 0 往上跳的動畫，數字一律直接顯示最終值（搜尋引擎快照不會抓到跑到一半的數字）；只保留百格圖、星光、漂浮 */
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);t.classList.add('in')}),{rootMargin:'0px 0px -8% 0px',threshold:.2});
  const inView=el=>{const r=el.getBoundingClientRect();return el.offsetParent&&r.top<innerHeight&&r.bottom>0};
- const arm=(root,first)=>{root.querySelectorAll(CNT).forEach(el=>{if(el.dataset.cu)return;if(!NUM.test(el.textContent.trim()))return;el.dataset.cu=1;if(!first&&inView(el))return;io.observe(el)});
-  root.querySelectorAll('.wf').forEach(w=>{if(w.classList.contains('wfa'))return;if(!first&&inView(w))return;w.classList.add('wfa');io.observe(w)})};
+ const arm=(root,first)=>{root.querySelectorAll('.wf').forEach(w=>{if(w.classList.contains('wfa'))return;if(!first&&inView(w))return;w.classList.add('wfa');io.observe(w)})};
  arm(document,true);
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)arm(n.parentElement||n)}))).observe(document.body,{childList:true,subtree:true});
  const STAR=/^M[\d.]+ [\d.]+l[\d.]+ [\d.]+ [\d.]+ [\d.]+-[\d.]+ [\d.]+-[\d.]+ [\d.]+-[\d.]+-[\d.]+-[\d.]+-[\d.]+ [\d.]+-[\d.]+z$/;
@@ -2609,6 +2604,7 @@ renderTrust();
 
 /* ---------- 更新與更正紀錄 ---------- */
 const LOG=[
+ {d:'2026/12/07',k:'網站',t:'全站',x:'大數字（首頁統計、各家最新一期、信任帶等）改為直接顯示，不再從 0 往上跳；選舉頁的封關內部預覽警語預設隱藏，只在封關期間顯示。'},
  {d:'2026/12/06',k:'補齊',t:'施政滿意度、政黨支持度、議題民調',x:'新增美麗島電子報 11 月國政民調（11/30–12/2）：總統滿意度與信任度、閣揆滿意度、政黨喜好度、政黨傾向（取自民視報導轉述的附表樣本數，待核），以及立法院表現、九合一選舉結果、鄭麗文去留、台中敗選責任 4 題；新增台灣民心調查 11 月（11/30–12/2）：總統滿意度與信任度、閣揆滿意度、政黨傾向與藍綠陣營、政黨好感度，以及縣市長選舉結果對 2028 大選的影響、民調蓋牌、發布民調應公布完整問卷 3 題。同題比較「立法院表現」加入美麗島 11 月。'},
  {d:'2026/12/02',k:'網站',t:'選前民調',x:'六都民調走勢圖改版：同一家機構的歷次結果連成細線（不同機構不相連），上方可選一家機構加粗；圖尾加上開票結果菱形；參考趨勢線改為可開關；封關期間改用斜紋。'},
  {d:'2026/12/02',k:'網站',t:'選後檢驗',x:'各市差距長條加上互動：滑過（手機點一下）看該份民調的調查日期、方式、樣本與兩人支持度；可下載圖片與 CSV。「哪一家最接近開票」表可下載 CSV。'},
