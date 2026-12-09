@@ -772,7 +772,7 @@ tr.er.on{background:#fff7d6}
 .idl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.idl li{display:flex;gap:8px;align-items:baseline;font-size:14px;min-width:0}.idl .itp{flex:none;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--panel);border:1px solid #E3DFD5}.idl .it{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 @media(max-width:640px){.hsc{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scrollbar-width:none;scroll-snap-type:x proximity}.hsc::-webkit-scrollbar{display:none}.hsc .chip{flex:none}}
 .ctlrow{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;margin-bottom:16px}.ctlrow .chips{margin:0}
-.ctlrow{column-gap:24px}.ctlrow>.chips+.chips{border-left:1px solid var(--line);padding-left:24px}
+.ctlrow{column-gap:24px}.chips.trange[hidden]{display:none}.ctlrow>.chips+.chips{border-left:1px solid var(--line);padding-left:24px}
 @media(max-width:640px){.ctlrow>.chips+.chips{border-left:0;padding-left:0}}
 .cnote:not(.open){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.morebtn{background:none;border:0;padding:8px 0;min-height:36px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:var(--hi);text-decoration-thickness:3px;text-underline-offset:4px;margin:-4px 0 8px}
 @media(max-width:640px){.hill{max-width:240px;margin:4px auto -12px}#premier .irow{padding:8px 0;gap:4px 12px}#premier .irow>div:first-child .meta{display:inline!important;margin-left:8px;font-weight:400}#premier .irow .chg .meta{display:inline!important;margin-left:8px}#premier .irow .chg{grid-column:1/-1;grid-row:3;text-align:left;font-size:12px}#premier .irow .chg:not(:has(.meta)){grid-column:2;grid-row:1;text-align:right}}
@@ -1038,6 +1038,7 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
   <div class="ctlrow">
   <div class="chips" role="group" aria-label="指標"><span class="cl">指標</span><button class="chip" data-metric="sat" aria-pressed="true">執政滿意度</button><button class="chip" data-metric="trust" aria-pressed="false">信任度</button></div>
   <div class="chips" role="group" aria-label="趨勢呈現方式"><span class="cl">呈現</span><button class="chip" data-tmode="each" aria-pressed="true">各家走勢</button><button class="chip" data-tmode="avg" aria-pressed="false">綜合參考線</button></div>
+  <div class="chips trange" role="group" aria-label="走勢期間" hidden><span class="cl">期間</span><button type="button" class="chip" data-trange="12m" aria-pressed="true">近 12 個月</button><button type="button" class="chip" data-trange="all" aria-pressed="false">全部</button></div>
   </div>
   <div class="panel">
     <div class="xhd"><div class="legend" id="tlegend"></div><button type="button" class="xbtn" data-xpng="app"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7l3.2 3.2L11.2 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>下載圖片</span></button></div>
@@ -1082,6 +1083,7 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
   <div class="ctlrow">
   <div class="chips" id="pview" role="group" aria-label="看單一政黨或藍綠陣營"><span class="cl">範圍</span><button type="button" class="chip" data-pview="party" aria-pressed="true">單一政黨</button><button type="button" class="chip" data-pview="camp" aria-pressed="false">藍綠陣營</button></div>
   <div class="chips" id="pmodes" role="group" aria-label="趨勢呈現方式"><span class="cl">呈現</span><button class="chip" data-pmode="each" aria-pressed="true">各家走勢</button><button class="chip" data-pmode="avg" aria-pressed="false">綜合參考線</button></div>
+  <div class="chips trange" role="group" aria-label="走勢期間" hidden><span class="cl">期間</span><button type="button" class="chip" data-trange="12m" aria-pressed="true">近 12 個月</button><button type="button" class="chip" data-trange="all" aria-pressed="false">全部</button></div>
   </div>
   <div class="panel"><div class="xhd"><div class="legend" id="psleg"><span><i class="ld" style="background:var(--dpp)"></i>民進黨</span><span><i class="ld" style="background:var(--kmt)"></i>國民黨</span><span><i class="ld" style="background:var(--tpp)"></i>民眾黨</span><span class="lg2">每格一個系列・三格刻度相同</span></div><button type="button" class="xbtn" data-xpng="ps"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7l3.2 3.2L11.2 7M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>下載圖片</span></button></div>
   <div id="psfig" class="trendbox" data-isoc="ps"></div>
@@ -1453,7 +1455,19 @@ const APP=[
  {k:'tia',lab:'5 月',url:'https://www.setn.com/news/1846983',d:'05-24',dr:'05/20–05/24',n:1201,moe:2.83,sat:[58.9,39.9],oq:'題目問「政府施政」，不是總統個人',meta:'台灣勵志協會委託，故鄉市場調查執行；非常滿意 13.4%、還算滿意 45.5%，不太滿意 21.3%、非常不滿意 18.6%'},
  {k:'tv',lab:'3 月（民進黨政府）',url:'https://cc.tvbs.com.tw/portal/file/poll_center/2026/20260311/e0758c45003700121873ca74aa0e4db0.pdf',d:'03-02',dr:'02/27–03/06',n:971,moe:3.1,int:1,sat:[39,54],oq:'題目問「民進黨政府的施政表現」，不是總統個人',meta:'TVBS 政黨形象調查，市話 495、手機 476；非常滿意 12%、還算滿意 27%，不太滿意 15%、很不滿意 39%'}
 ];
-const doy=md=>{const [m,d]=md.split(/[-/]/).map(Number);return Math.round((Date.UTC(2026,m-1,d)-Date.UTC(2026,0,1))/864e5)};
+/* 日期帶年份：'MM-DD' 或 'MM/DD' 視為 2026 年（舊資料）；2027 年起寫 'YYYY-MM-DD'。
+   區間寫 'YYYY/MM/DD–MM/DD'，後半段沿用前半的年份，月份變小就算跨到下一年。
+   doy() 回傳距 2026/1/1 的天數，跨年後會超過 365。 */
+const BASEY=2026;
+const ymd=(s,y)=>{const a=String(s).trim().split(/[-/]/).map(Number);return a.length>=3?[a[0],a[1],a[2]]:[y>1900?y:BASEY,a[0],a[1]]};
+const doy=(md,y)=>{const [Y,m,d]=ymd(md,y);return Math.round((Date.UTC(Y,m-1,d)-Date.UTC(BASEY,0,1))/864e5)};
+const spanY=s=>{const [a,b]=String(s).split('–'),A=ymd(a),B=ymd(b||a,A[0]);if(b&&b.split(/[-/]/).length<3&&B[1]<A[1])B[0]=A[0]+1;return [A,B]};
+const spanEnd=s=>{const B=spanY(s)[1];return doy(B[1]+'-'+B[2],B[0])};
+const spanMid=s=>{const [A,B]=spanY(s);return (doy(A[1]+'-'+A[2],A[0])+doy(B[1]+'-'+B[2],B[0]))/2};
+const yOfT=t=>new Date(Date.UTC(BASEY,0,1)+t*864e5).getUTCFullYear();
+/* 月份鍵 = 年*100+月；只有資料跨年時，月份標籤才加年份 */
+const monKey=(mo,endS)=>{const [Y,m]=ymd(endS);return (mo-m>6?Y-1:mo-m<-6?Y+1:Y)*100+mo};
+const monLabY=(keys,long)=>{const multi=new Set(keys.map(k=>Math.floor(k/100))).size>1;return k=>multi?(long?`${Math.floor(k/100)} 年 ${k%100} 月`:`${k%100} 月 ${Math.floor(k/100)}`):`${k%100} 月`};
 /* ---------- 揭露完整度（十項） ---------- */
 const DZK=[['unit','調查單位'],['fund','委託與經費'],['date','調查期間'],['pop','母體'],['frame','抽樣方法'],['n','樣本數'],['moe','抽樣誤差'],['wt','加權方式'],['q','題目原文'],['res','完整結果']];
 const DZ={
@@ -1619,9 +1633,11 @@ function panel(svg,o){
  let g='';
  for(let v=o.y0;v<=o.y1;v+=o.step)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#edf0f4"/><text x="${m.l-7}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--ink3)">${v}</text>`;
  if(o.ref!=null)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(o.ref)}" y2="${y(o.ref)}" stroke="#9aa3ae" stroke-dasharray="3 4"/>`;
- const mos=[];for(let mo=1;mo<=12;mo++){const t=doy(mo+'-15');if(t>=o.t0&&t<=o.t1)mos.push(mo)}
+ const mos=[];for(let Y=yOfT(o.t0);Y<=yOfT(o.t1);Y++)for(let mo=1;mo<=12;mo++){const t=doy(mo+'-15',Y);if(t>=o.t0&&t<=o.t1)mos.push([Y,mo,t])}
  const every=(W-m.l-m.r)/Math.max(1,mos.length)<40?2:1;
- mos.forEach((mo,i)=>{if((mos.length-1-i)%every)return;g+=`<text x="${x(doy(mo+'-15'))}" y="${H-7}" text-anchor="middle" font-size="12" fill="var(--ink3)">${mo}月</text>`});
+ const multiY=yOfT(o.t0)!==yOfT(o.t1),per=(W-m.l-m.r)/Math.max(1,mos.length),stepY=per>=40?1:per*2>=50?2:per*3>=50?3:6;
+mos.forEach(([Y,mo,t],i)=>{if(multiY?(mo-1)%stepY:(mos.length-1-i)%every)return;g+=`<text x="${x(t)}" y="${H-7}" text-anchor="middle" font-size="12" fill="var(--ink3)"${mo===1&&yOfT(o.t0)!==yOfT(o.t1)?' font-weight="700"':''}>${mo===1&&yOfT(o.t0)!==yOfT(o.t1)?Y+'/1':mo+'月'}</text>`});
+ for(let Y=yOfT(o.t0)+1;Y<=yOfT(o.t1);Y++){const yx=x(doy('01-01',Y));if(yx<=m.l||yx>=W-m.r)continue;g+=`<line x1="${yx}" x2="${yx}" y1="${m.t-6}" y2="${H-m.b}" stroke="var(--ink3)" stroke-width="1" opacity=".45"/><text x="${yx-5}" y="${H-m.b-6}" text-anchor="end" font-size="12" fill="var(--ink3)">${Y-1}</text><text x="${yx+5}" y="${H-m.b-6}" font-size="12" fill="var(--ink3)">${Y}</text>`}
  g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="#dde2e9"/>`;
  (o.events||[]).filter(ev=>{const t=doy(ev.d);return t>o.t0&&t<o.t1}).forEach((ev,i)=>{const ex=x(doy(ev.d)),lft=i%2===0;g+=`<line x1="${ex}" x2="${ex}" y1="${m.t-6}" y2="${H-m.b}" stroke="#B8B1A2" stroke-dasharray="2 4"/><text x="${lft?ex-5:ex+5}" y="${m.t-10}" text-anchor="${lft?'end':'start'}" font-size="12" fill="var(--ink3)" paint-order="stroke" stroke="#fff" stroke-width="3">${ev.l}</text>`});
  const ends=[];
@@ -1676,11 +1692,14 @@ const PREMIER=[
 const EVENTS=[{d:'04-10',l:'鄭習會'},{d:'05-20',l:'就職兩周年'}];
 let metric='sat',tmode='each';
 
-let trendKey='';
+let trendKey='',trange='12m';
+/* 走勢圖期間：預設近 12 個月；資料超過一年才顯示「全部」切換 */
+const winOf=ts=>{const a=Math.min(...ts),b=Math.max(...ts),t1=b+8;return {t0:trange==='all'?a-8:Math.max(a-8,t1-373),t1,long:b-a>365}};
+function syncRange(long){document.querySelectorAll('.trange').forEach(g=>{g.hidden=!long;g.querySelectorAll('[data-trange]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trange===trange)))})}
 function drawTrend(force){
- const box=$('#trend'),W=box.clientWidth;if(!W)return;const key=W+metric+tmode;if(!force&&key===trendKey)return;trendKey=key;
+ const box=$('#trend'),W=box.clientWidth;if(!W)return;const key=W+metric+tmode+trange;if(!force&&key===trendKey)return;trendKey=key;
  const lab=metric==='sat'?['滿意','不滿意']:['信任','不信任'],C=[['var(--pos)','#5A3279'],['var(--neg)','#c23b33']];
- const ps=APP.filter(p=>p[metric]),ds=ps.map(p=>doy(p.d)),t0=Math.min(...ds)-8,t1=Math.max(...ds)+8;
+ const psAll=APP.filter(p=>p[metric]),W0=winOf(psAll.map(p=>doy(p.d))),t0=W0.t0,t1=W0.t1,ps=psAll.filter(p=>doy(p.d)>=t0),ds=ps.map(p=>doy(p.d));syncRange(W0.long);
  const NM={mf:'美麗島電子報',tw:'台灣民心調查',zm:'震傳媒'};
  const tip=hits=>hitsCard(hits,{title:p=>`${ORG[p.k]}・${p.lab}`,sub:p=>`調查 ${p.dr||p.d}${p.est?'（推估）':''}`,fmt:(p,v)=>p.int?v:v.toFixed(1),foot:p=>tfoot(p,p.est?'調查日期未公開，依公布日往前推估':'')});
  if(tmode==='each'){
@@ -1689,7 +1708,7 @@ function drawTrend(force){
   box.querySelectorAll('svg').forEach(svg=>{const q=ps.filter(p=>p.k===svg.dataset.k).sort((a,b)=>doy(a.d)-doy(b.d));
    const notes=[];if(q.length>=3){const pv=q.map(p=>p[metric][0]),mi=pv.indexOf(Math.max(...pv));let cr=-1,dir=0;for(let i=1;i<q.length;i++){const a=q[i-1][metric],b=q[i][metric];if(a[0]<=a[1]&&b[0]>b[1]){cr=i;dir=1}else if(a[0]>=a[1]&&b[0]<b[1]){cr=i;dir=-1}}
     if(cr>=0&&cr!==mi)notes.push({t:doy(q[cr].d),v:dir>0?q[cr][metric][0]:q[cr][metric][1],c:dir>0?C[0][1]:C[1][1],below:dir>0,l:dir>0?`轉為${lab[0]}居多`:`轉為${lab[1]}居多`});
-    if(mi!==q.length-1||cr===mi)notes.push({t:doy(q[mi].d),v:pv[mi],c:C[0][1],l:(cr===mi?(dir>0?`轉為${lab[0]}居多・`:''):'')+`今年最高 ${pv[mi].toFixed(1)}`});}
+    if(mi!==q.length-1||cr===mi)notes.push({t:doy(q[mi].d),v:pv[mi],c:C[0][1],l:(cr===mi?(dir>0?`轉為${lab[0]}居多・`:''):'')+`${trange==='all'?'最高':'近一年最高'} ${pv[mi].toFixed(1)}`});}
    panel(svg,{t0,t1,y0:30,y1:60,step:10,ref:50,moe:1,endR:40,events:EVENTS,tip,notes,series:[0,1].map(i=>({name:lab[i],c:C[i][0],t:C[i][1],f:v=>v.toFixed(1),pts:q.map(p=>{const e=moeOf(p);return {t:doy(p.d),v:p[metric][i],e:e?e[0]:0,p}})}))})});
  }else{
   box.innerHTML=`<div class="fig one"><svg aria-label="${lab[0]}與${lab[1]}綜合參考線"></svg></div>`;
@@ -1702,7 +1721,7 @@ function drawTrend(force){
 function trendText(){
  const lab=metric==='sat'?['滿意','不滿意']:['信任','不信任'];
  $('#tlegend').innerHTML=lgBtn(lab[0],'<i class="ld" style="background:var(--pos)"></i>')+lgBtn(lab[1],'<i class="ld" style="background:var(--neg)"></i>')+(tmode==='each'?'<span class="lg2">每格一家機構・三格刻度相同・直線為誤差範圍</span>':'<span class="lg2">淡點為單份民調・粗線為綜合參考線・色帶為各家分歧程度</span>');
- $('#tnote').innerHTML=tmode==='each'?'每家機構一格、各自一條線，不混成平均；三格用同一個刻度，可以直接比較高低。顏色較淡的線段，表示前後兩期相隔超過兩個半月，中間沒有調查。聯合報（執政兩周年：滿意 41%、不滿意 50%）和 TVBS（5 月 38%／45%、9 月 39%／38%）今年只有一兩期，不另畫一格，列在下方總表。台灣勵志協會（7 月 56.3%／42.2%、9 月 62%／37%）問的是「政府施政」而不是總統個人，民進黨民調中心（5 月 56.4%／38.4%）屬陣營自辦，兩者都只列在總表、不畫線、也不納入綜合參考線。美麗島 2 月因春節停做；7 月起換成張佑宗設計、趨勢民調執行，前後可能有機構差異。滑鼠移到圖上（手機點一下），可看同一期的數字。':'<b>綜合參考線</b>把各家每份民調以調查日期為中心做高斯加權平均（至少 25 天寬，民調較少的時段自動放寬，色帶也跟著變寬），每份權重相同（題目不同的台灣勵志協會與陣營自辦的民進黨民調不納入），<b>未校正各機構的系統性差異</b>，只用來看大方向，不是任何一家的結果，也不是預測。';
+ $('#tnote').innerHTML=tmode==='each'?'每家機構一格、各自一條線，不混成平均；三格用同一個刻度，可以直接比較高低。顏色較淡的線段，表示前後兩期相隔超過兩個半月，中間沒有調查。聯合報（執政兩周年：滿意 41%、不滿意 50%）和 TVBS（5 月 38%／45%、9 月 39%／38%）2026 年只有一兩期，不另畫一格，列在下方總表。台灣勵志協會（7 月 56.3%／42.2%、9 月 62%／37%）問的是「政府施政」而不是總統個人，民進黨民調中心（5 月 56.4%／38.4%）屬陣營自辦，兩者都只列在總表、不畫線、也不納入綜合參考線。美麗島 2 月因春節停做；7 月起換成張佑宗設計、趨勢民調執行，前後可能有機構差異。滑鼠移到圖上（手機點一下），可看同一期的數字。':'<b>綜合參考線</b>把各家每份民調以調查日期為中心做高斯加權平均（至少 25 天寬，民調較少的時段自動放寬，色帶也跟著變寬），每份權重相同（題目不同的台灣勵志協會與陣營自辦的民進黨民調不納入），<b>未校正各機構的系統性差異</b>，只用來看大方向，不是任何一家的結果，也不是預測。';
  isoLegend('app','#tlegend');isoApply($('#trend'),ISO.app??null);
 }
 document.querySelectorAll('[data-tmode]').forEach(b=>b.addEventListener('click',()=>{tmode=b.dataset.tmode;document.querySelectorAll('[data-tmode]').forEach(x=>x.setAttribute('aria-pressed',x===b));trendText();morph($('#trend'),()=>drawTrend(true))}));
@@ -1723,10 +1742,10 @@ const stack=(v,lab)=>`<div class="bar" role="img" aria-label="${lab[0]} ${f1(v[0
  $('#premier').innerHTML=PO.map(o=>{const a=PREMIER.filter(p=>p.who===o).sort((x,y)=>pm(y)-pm(x)||y.d.localeCompare(x.d));if(!a.length)return '';return `<h3 class="pmh">${o}<span class="meta">　${a.length} 期</span></h3>`+a.map(p=>`<div class="irow"><div>${p.lab}<span class="meta" style="display:block">${p.d}</span></div>${p.int?stack(p.v,['滿意','不滿意']).replace(/\.0%/g,'%'):stack(p.v,['滿意','不滿意'])}<div class="chg"><a href="${p.url}">來源</a>${p.note?'<span class="meta" style="display:block">'+p.note+'</span>':''}</div></div>`).join('')}).join('')+`<p class="meta">紫色為滿意、灰色為未明確回答、紅色為不滿意。各家分開列，不混成平均。美麗島 7 月起換成張佑宗設計、趨勢民調執行，前後問卷不同；2 月因春節停做。</p>`;}
 document.querySelectorAll('[data-metric]').forEach(b=>b.addEventListener('click',()=>{metric=b.dataset.metric;document.querySelectorAll('[data-metric]').forEach(x=>x.setAttribute('aria-pressed',x===b));morph($('#trend'),()=>drawTrend(true));renderLatest();trendText()}));
 /* ---------- 共用：全部民調表（施政、政黨） ---------- */
-const fmtD=md=>{const [m,d]=md.split(/[-/]/).map(Number);return m+'/'+d};
+const fmtD=md=>{const [,m,d]=ymd(md);return m+'/'+d};
 const h36=s=>{let h=5381;for(const c of s)h=((h*33)^c.codePointAt(0))>>>0;return h.toString(36).slice(-3)};
-const aid=p=>'a-'+p.k+'-'+p.d.replace('-','');
-const psid=p=>'p-'+p.k+'-'+p.d.split('–')[1].replace('/','');
+const aid=p=>{const [Y,m,d]=ymd(p.d);return 'a-'+p.k+'-'+String(m).padStart(2,'0')+String(d).padStart(2,'0')+(Y!==BASEY?'-'+Y:'')};
+const psid=p=>{const B=spanY(p.d)[1];return 'p-'+p.k+'-'+String(B[1]).padStart(2,'0')+String(B[2]).padStart(2,'0')+(B[0]!==BASEY?'-'+B[0]:'')};
 const eid=(r,p)=>'e-'+r.id+'-'+(p.d?p.d.split('–')[1].replace('/',''):'x')+'-'+h36(p.who);
 const permaHTML=id=>`<span class="perma"><a href="#p/${id}">此筆固定連結</a><button type="button" class="lk cp" data-cp="${id}">複製連結</button></span>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;e.stopPropagation();e.preventDefault();
@@ -1765,12 +1784,12 @@ const leadChip=(name,c,d,p,gap)=>d?`<span class="lead" style="--c:${c}"><span cl
 
 /* 施政滿意度表 */
 const SHORT={mf:'美麗島',tw:'台灣民心',zm:'震傳媒',ud:'聯合報',tv:'TVBS',tia:'勵志協會',dpp:'民進黨'};
-const amo=p=>{const m=/^(\d+)\s*月/.exec(p.lab);return m?+m[1]:+p.d.split('-')[0]};
+const amo=p=>{const m=/^(\d+)\s*月/.exec(p.lab),[,mo]=ymd(p.d);return monKey(m?+m[1]:mo,p.d)};
 function renderATab(){
  const lab=metric==='sat'?['滿意','不滿意']:['信任','不信任'],rows=APP.filter(p=>p[metric]).sort((a,b)=>doy(b.d)-doy(a.d)),skip=APP.length-rows.length;
  const f=p=>v=>p.int?String(v):v.toFixed(1);
  const dd=p=>p.dr?p.dr.split('–').map(fmtD).join('–'):(p.est?'約 ':'')+fmtD(p.d)+(p.est?'（推估）':'');
- const {chips,orgs,table}=ptable('app',{rows,monOf:amo,monLab:m=>m+' 月',ncol:6,lab:p=>ORG[p.k]+p.lab,pid:aid,orgOf:p=>ORG[p.k],
+ const {chips,orgs,table}=ptable('app',{rows,monOf:amo,monLab:monLabY(rows.map(amo)),ncol:6,lab:p=>ORG[p.k]+p.lab,pid:aid,orgOf:p=>ORG[p.k],
   gsum:a=>{const P=a.filter(p=>p[metric][0]>p[metric][1]).length,N=a.filter(p=>p[metric][1]>p[metric][0]).length,T=a.length-P-N;return [P?`${lab[0]}較多 ${P} 份`:'',N?`${lab[1]}較多 ${N} 份`:'',T?`持平 ${T} 份`:''].filter(Boolean).join('、')},
   head:`<thead><tr><th>機構・期別</th><th class="hs">調查日期</th><th class="hs nn">樣本</th><th class="vsh"><span><i class="cd" style="background:var(--pos)"></i>${lab[0]}</span><span class="mid">%・灰色為未表態</span><span>${lab[1]}<i class="cd" style="background:var(--neg);margin:0 0 0 4px"></i></span></th><th>差距</th><th class="hs"><span class="sr">展開</span></th></tr></thead>`,
   cells:p=>{const v=p[metric],d=v[0]-v[1],ad=p.int?Math.abs(d):Math.abs(d).toFixed(1);
@@ -2301,7 +2320,7 @@ const SOURCES=[
  {g:'選前密集或不定期',n:'鉅聞天下新聞網（皮爾森數據執行）',k:'媒體',t:['選舉'],freq:'不定期',who:'鉅聞天下出資；皮爾森數據執行',m:'網路問卷（網路人口、主動發放），自稱誤差 ±2.30%，但非隨機抽樣',ch:'鉅聞天下新聞網',last:['7/06–7/11','新北市長','https://news.tvbs.com.tw/life/3263125'],note:'網路問卷：收錄但空心點標示、不納入趨勢線。',mine:1,ok:1},
  {g:'政黨或候選人委託',n:'國民黨新北市議會黨團（委託 TVBS 執行）',k:'政黨委託',t:['選舉'],freq:'2026 年 6 月起約每月一波',who:'國民黨新北市議會黨團委託；TVBS 民調中心執行',m:'市話 RDD，人員電話訪問，約 1,200–1,300 人',ch:'黨團記者會',last:['9/29–10/03','新北市長','https://news.tvbs.com.tw/politics/4032874'],note:'執行單位與 TVBS 自辦民調相同，但委託方不同，必須分開標示。依規則收錄、不納入趨勢線。',mine:1,ok:1},
  {g:'學術長期追蹤',n:'政大選舉研究中心',k:'學術',t:['政黨'],freq:'每半年更新一次趨勢圖（1–6 月合併於 7 月初公布，全年於隔年初公布）',who:'政大選研中心；資料來自該中心當期所有電訪研究案合併',m:'市話＋手機，2026 年 1–6 月合併 4,807 人',ch:'選研中心官網「重要政治態度分佈趨勢圖」',last:['2026 年 1–6 月','政黨偏好：民進黨 33.8%、國民黨 21.0%、民眾黨 8.8%','https://esc.nccu.edu.tw/PageDoc/Detail?fid=7806&id=6965'],note:'是多次調查的合併平均，不能當成某一個月的單次民調。',ok:1},
- {g:'選前密集或不定期',n:'台灣勵志協會（TIA）「台灣情勢調查」',k:'協會',t:['施政','政黨','議題','選舉'],freq:'約每兩個月（今年 1、3、5、7、9 月）；11 月另做台北市長封關民調',who:'台灣勵志協會出資；故鄉市場調查執行',m:'市話、手機各 600，約 1,200 人',ch:'記者會，由自由時報、信傳媒、今周刊、三立等報導',last:['9/10–9/15','政府施政滿意度、立法院表現、國務機要費、普發現金','https://www.cmmedia.com.tw/home/articles/62994'],note:'施政題問的是「政府（執政黨）施政」，不是總統個人，所以在施政滿意度只列總表。1、7 月的政黨傾向分布目前在報導中查不到，待補。11 月沒有全國調查，只有台北市長選舉民調（11/7–11/13）。',mine:1,ok:1},
+ {g:'選前密集或不定期',n:'台灣勵志協會（TIA）「台灣情勢調查」',k:'協會',t:['施政','政黨','議題','選舉'],freq:'約每兩個月（2026 年 1、3、5、7、9 月）；11 月另做台北市長封關民調',who:'台灣勵志協會出資；故鄉市場調查執行',m:'市話、手機各 600，約 1,200 人',ch:'記者會，由自由時報、信傳媒、今周刊、三立等報導',last:['9/10–9/15','政府施政滿意度、立法院表現、國務機要費、普發現金','https://www.cmmedia.com.tw/home/articles/62994'],note:'施政題問的是「政府（執政黨）施政」，不是總統個人，所以在施政滿意度只列總表。1、7 月的政黨傾向分布目前在報導中查不到，待補。11 月沒有全國調查，只有台北市長選舉民調（11/7–11/13）。',mine:1,ok:1},
  {g:'政黨或候選人委託',n:'民進黨民調中心',k:'政黨委託',t:['施政'],freq:'不定期，多在重要時間點發布',who:'民進黨自行執行',m:'市話＋手機，約 1,070 人',ch:'民進黨中央黨部記者會',last:['5/11–5/13','執政兩周年：賴總統及施政團隊滿意度 56.4%','https://udn.com/news/story/6656/9509240'],note:'政黨自辦，一律標陣營委託，不納入綜合參考線。',mine:1,ok:1},
  {g:'選前密集或不定期',n:'民主文教基金會',k:'基金會',t:['議題'],freq:'不定期',who:'基金會出資；艾普羅行銷市場研究執行',m:'市話人員電訪，約 1,070 人',ch:'記者會，由自由時報、聯合報等報導',last:['10/04–10/07','兩岸談判與統一議題','https://news.ltn.com.tw/news/politics/breakingnews/5403122'],note:'自由時報報導稱該基金會具藍營背景（董事長桂宏誠）。',mine:1,ok:1},
  {g:'選前密集或不定期',n:'中華亞太菁英交流協會',k:'協會',t:['議題'],freq:'不定期',who:'協會出資',m:'電話訪問',ch:'記者會',last:['02/06–02/07','鄭習會、九二共識、國防預算','https://newtalk.tw/news/view/2026-02-10/1019529'],mine:1,ok:1},
@@ -2357,7 +2376,7 @@ const DIS=[
  ['AI 的角色','site',`<ul><li>AI 只用於從新聞與發布資料中擷取欄位（日期、樣本數、數字等）。每個數字都要能對回原文那一句，無法對回的不上線。</li><li>趨勢、誤差等計算由固定程式完成，不使用 AI 判斷。</li></ul>`],
  ['選舉民調封關','scope',`<ul><li>依《公職人員選舉罷免法》第 53 條，政黨及任何人自投票日前 10 日起至投票時間截止前，不得以任何方式發布有關候選人或選舉的民意調查資料，也不得報導、散布、評論或引述（2023 年修法後為該條第 3 項）；違者依同法第 110 條處罰鍰。</li><li>同條也規定，選舉公告發布後至封關前發布選舉民調，應載明負責調查單位或主持人、抽樣方式、母體及樣本數、經費來源及誤差值。本站的「揭露完整度」以這些法定項目為基礎，擴充為十項，見「揭露完整度怎麼算」。</li><li>本站在封關期間自動隱藏選舉民調區塊，施政滿意度與政黨支持度照常顯示。</li><li>封關期間引述本站選舉民調內容者，自負法律責任。法規說明為本站的合規設計，確切適用以中選會函釋與法院見解為準。</li></ul>`],
  ['更正與引用','fix',`<ul><li>發現數字或出處錯誤，確認後會更正，並在該筆資料旁保留更正紀錄與日期。</li><li>引用本站整理時，請同時註明原始民調單位與本站連結。</li><li>民調反映的是調查當時的意向，不等於選舉結果或預測。</li></ul>`],
- ['圖上的符號','calc',`<ul><li><b>實心點</b>：電話民調；<b>空心點</b>或<b>斜線長條</b>：網路問卷（非隨機抽樣）。</li><li><b>紅色虛線圈</b>或<b>「陣營委託」標籤</b>：政黨、黨團、候選人委託或自辦的民調，不納入趨勢線。</li><li><b>「誤差內」</b>：兩方差距小於約兩倍抽樣誤差，統計上還不能確定誰領先。</li><li><b>灰色虛線與事件名</b>：同期大事，只標時間，不代表和數字起伏有因果關係。</li><li><b>圓圈與標籤</b>（例如「今年最高」「轉為滿意居多」）：依數字自動標出的轉折點，不帶評價。</li><li><b>百格圖</b>：每格代表 1%，依四捨五入分配格數，所以格數加總可能和原始數字差一格。</li><li><b>「待核」</b>：數字取自轉述，還沒對回原始報告。</li></ul>`]
+ ['圖上的符號','calc',`<ul><li><b>實心點</b>：電話民調；<b>空心點</b>或<b>斜線長條</b>：網路問卷（非隨機抽樣）。</li><li><b>紅色虛線圈</b>或<b>「陣營委託」標籤</b>：政黨、黨團、候選人委託或自辦的民調，不納入趨勢線。</li><li><b>「誤差內」</b>：兩方差距小於約兩倍抽樣誤差，統計上還不能確定誰領先。</li><li><b>灰色虛線與事件名</b>：同期大事，只標時間，不代表和數字起伏有因果關係。</li><li><b>圓圈與標籤</b>（例如「近一年最高」「轉為滿意居多」）：依數字自動標出的轉折點，不帶評價。</li><li><b>百格圖</b>：每格代表 1%，依四捨五入分配格數，所以格數加總可能和原始數字差一格。</li><li><b>「待核」</b>：數字取自轉述，還沒對回原始報告。</li></ul>`]
 ];
 {const ORD=['這裡不是民意調查','經營者與政治中立','異常值、撤回與利益衝突','AI 的角色','收錄範圍與更新頻率','收錄標準','分類與排除規則','選舉民調封關','揭露完整度怎麼算','數字怎麼算','選後開票檢驗怎麼算','圖上的符號','領先多少才算領先','為什麼各家數字不一樣','民調不是得票率預測','名詞解釋','更正與引用'],FQ={"領先多少才算領先": "差距多少，才算真的領先？", "為什麼各家數字不一樣": "同一時間，為什麼各家民調數字不一樣？", "民調不是得票率預測": "民調的支持度，就是投票的得票率嗎？", "名詞解釋": "這些名詞是什麼意思？（抽樣誤差、雙底冊、加權…）"};
  document.querySelectorAll('section[data-view="about"] [data-g]').forEach(box=>{const g=box.dataset.g,items=DIS.filter(d=>d[1]===g).sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0]));
@@ -2445,8 +2464,8 @@ const PSUP=[
  {k:'tia',d:'03/13–03/17',n:1203,moe:2.83,v:[40.6,23.3,14.0],neu:21.4,conf:'今周刊依 TIA 新聞稿：民進黨 40.6%、國民黨 23.3%、民眾黨 14.0%、無黨派 21.4%；其他政黨未列（約 0.7%）',url:'https://www.businesstoday.com.tw/article/category/183027/post/202603240040/'}
 ];
 const PPARTY=[['民進黨','DPP'],['國民黨','KMT'],['民眾黨','TPP']];
-const psMid=p=>{const [a,b]=p.d.split('–').map(doy);return (a+b)/2};
-const psMon=p=>p.mo||+p.d.split('–')[1].split('/')[0];
+const psMid=p=>spanMid(p.d);
+const psMon=p=>{const B=spanY(p.d)[1];return monKey(p.mo||B[1],B.join('-'))};
 const psf=(p,v)=>p.int?String(Math.round(v)):v.toFixed(1);
 const PSK=['mf','mf2','tw','zm'];
 const PSKT=[{k:'dai',s:'戴立安題組',sub:'1–6 月美麗島，8 月起台灣民心',ks:['mf','tw']},{k:'mf2',s:'美麗島（7 月起）',ks:['mf2']},{k:'zm',s:'震傳媒',ks:['zm']}];/* 走勢小圖：同一套題目的併成一格，換出處處斷線 *//* 有多期、畫走勢小圖的機構，依最近一期排序 */
@@ -2473,7 +2492,7 @@ function psLatest(){
 }
 function renderPTab(){
  const rows=[...PSUP].sort((a,b)=>psMid(b)-psMid(a)),PC=['var(--dpp)','var(--kmt)','var(--tpp)'],PT=['var(--dpp-t)','var(--kmt-t)','var(--tpp-t)'];
- const {chips,orgs,table}=ptable('ps',{rows,monOf:psMon,monLab:m=>m+' 月',ncol:6,lab:p=>PS_ORG[p.k].s+p.d,pid:psid,orgOf:p=>PS_ORG[p.k].s,
+ const {chips,orgs,table}=ptable('ps',{rows,monOf:psMon,monLab:monLabY(rows.map(psMon)),ncol:6,lab:p=>PS_ORG[p.k].s+p.d,pid:psid,orgOf:p=>PS_ORG[p.k].s,
   gsum:a=>`${new Set(a.map(p=>p.k)).size} 家發布`,
   head:`<thead><tr><th>機構</th><th class="hs">調查日期</th><th class="hs nn">樣本</th><th class="vsh2">支持度（%）：<span style="color:var(--dpp-t)">民進黨</span>・<span style="color:var(--kmt-t)">國民黨</span>・<span style="color:var(--tpp-t)">民眾黨</span>・灰色為中立或其他</th><th>領先</th><th class="hs"><span class="sr">展開</span></th></tr></thead>`,
   cells:p=>{const oth=p.oth?p.oth[0]+p.oth[1]:0,rest=Math.max(0,100-p.v[0]-p.v[1]-p.v[2]-oth),ord=[0,1,2].sort((a,b)=>p.v[b]-p.v[a]),d=p.int?String(p.v[ord[0]]-p.v[ord[1]]):(p.v[ord[0]]-p.v[ord[1]]).toFixed(1);
@@ -2499,14 +2518,17 @@ function campLatest(){
  <p class="meta">兩家的「泛藍、泛綠」定義不同，數字不能直接相比，也不混成平均。美麗島 7 月起的新版只在附表圖片列出政治立場分布，尚未收錄。</p>`;
 }
 function renderPS(){$('#pover').innerHTML=pview==='camp'?campLatest():psLatest();renderPTab()}
-const PSNOTE={cmerge:'藍綠陣營的<b>綜合參考線</b>是把兩家放在同一張圖方便比較，<b>不畫平均線</b>（兩家定義不同，平均沒有意義）：實線實心點是戴立安題組，虛線空心點是震傳媒，顏色代表泛綠、泛藍、民眾黨、中間或未表態。兩家定義不同（戴立安題組的泛藍不含民眾黨；震傳媒由受訪者自認），同一種顏色的兩條線不能直接相減比較。線尾數值只標最新一期（戴立安題組 11 月）。震傳媒 8 月後沒有全國調查，所以 9 至 11 月只有戴立安題組。滑鼠移到圖上（手機點一下）可看同一期的數字。',camp:'藍綠陣營每個系列一格，不混成平均；兩格刻度相同（0–45%）。<b>兩家定義不同</b>：戴立安題組是從政黨傾向題歸類，泛綠＝民進黨加其他綠色政黨、泛藍＝國民黨加其他藍色政黨，民眾黨單獨一類；震傳媒是另外請受訪者自認泛綠、泛藍或中間選民，民眾黨支持者可能落在泛藍或中間。戴立安題組 1–6 月在美麗島、8 月起在台灣民心，7 月沒有這套題目的調查，線在這裡斷開。顏色較淡的線段，表示前後兩期相隔超過兩個半月。',each:'每個系列一格、各自一條線，不混成平均；三格刻度相同（0–45%），可以直接比較高低。戴立安設計的題組 1–6 月在美麗島、8 月起在「台灣民心」，問法與執行單位相同，畫在同一格；7 月沒有這套題目的調查，所以線在這裡斷開。美麗島 7 月起換了問卷設計者與執行公司，另成一格。各家問法和選項不同，同一個月的數字可能差好幾個百分點。TVBS 今年只有一份全國調查公布政黨傾向，政大選研是半年合併數字，兩者只列在下方總表。顏色較淡的線段，表示前後兩期相隔超過兩個半月。滑鼠移到圖上（手機點一下），可看同一期的數字。',avg:'<b>綜合參考線</b>把各家每份民調以調查日期為中心做高斯加權平均（至少 30 天寬，民調較少的時段自動放寬，色帶也跟著變寬），每份權重相同，<b>未校正各家問法與選項的差異</b>，只用來看大方向，不是任何一家的結果。政大選研的半年合併數字不列入。'};
+const PSNOTE={cmerge:'藍綠陣營的<b>綜合參考線</b>是把兩家放在同一張圖方便比較，<b>不畫平均線</b>（兩家定義不同，平均沒有意義）：實線實心點是戴立安題組，虛線空心點是震傳媒，顏色代表泛綠、泛藍、民眾黨、中間或未表態。兩家定義不同（戴立安題組的泛藍不含民眾黨；震傳媒由受訪者自認），同一種顏色的兩條線不能直接相減比較。線尾數值只標最新一期（戴立安題組 11 月）。震傳媒 8 月後沒有全國調查，所以 9 至 11 月只有戴立安題組。滑鼠移到圖上（手機點一下）可看同一期的數字。',camp:'藍綠陣營每個系列一格，不混成平均；兩格刻度相同（0–45%）。<b>兩家定義不同</b>：戴立安題組是從政黨傾向題歸類，泛綠＝民進黨加其他綠色政黨、泛藍＝國民黨加其他藍色政黨，民眾黨單獨一類；震傳媒是另外請受訪者自認泛綠、泛藍或中間選民，民眾黨支持者可能落在泛藍或中間。戴立安題組 1–6 月在美麗島、8 月起在台灣民心，7 月沒有這套題目的調查，線在這裡斷開。顏色較淡的線段，表示前後兩期相隔超過兩個半月。',each:'每個系列一格、各自一條線，不混成平均；三格刻度相同（0–45%），可以直接比較高低。戴立安設計的題組 1–6 月在美麗島、8 月起在「台灣民心」，問法與執行單位相同，畫在同一格；7 月沒有這套題目的調查，所以線在這裡斷開。美麗島 7 月起換了問卷設計者與執行公司，另成一格。各家問法和選項不同，同一個月的數字可能差好幾個百分點。TVBS 2026 年只有一份全國調查公布政黨傾向，政大選研是半年合併數字，兩者只列在下方總表。顏色較淡的線段，表示前後兩期相隔超過兩個半月。滑鼠移到圖上（手機點一下），可看同一期的數字。',avg:'<b>綜合參考線</b>把各家每份民調以調查日期為中心做高斯加權平均（至少 30 天寬，民調較少的時段自動放寬，色帶也跟著變寬），每份權重相同，<b>未校正各家問法與選項的差異</b>，只用來看大方向，不是任何一家的結果。政大選研的半年合併數字不列入。'};
 function renderPSTrend(){document.querySelectorAll('[data-pview]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pview===pview)));$('#psleg').innerHTML=(pview==='camp'?PCS:[['民進黨','var(--dpp)'],['國民黨','var(--kmt)'],['民眾黨','var(--tpp)']]).map(c=>lgBtn(c[0],`<i class="ld" style="background:${c[1]}"></i>`)).join('')+`<span class="lg2">${pview==='camp'?(pmode==='avg'?'實線實心點＝戴立安題組・虛線空心點＝震傳媒':'每格一個系列・兩格刻度相同'):'每格一個系列・三格刻度相同'}</span>`;document.querySelectorAll('[data-pmode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pmode===pmode)));$('#psnote').innerHTML=PSNOTE[pview==='camp'?(pmode==='avg'?'cmerge':'camp'):pmode];isoLegend('ps','#psleg');morph($('#psfig'),()=>drawPS(true))}
 document.querySelectorAll('[data-pmode]').forEach(b=>b.addEventListener('click',()=>{pmode=b.dataset.pmode;renderPSTrend()}));
+document.querySelectorAll('[data-trange]').forEach(b=>b.addEventListener('click',()=>{trange=b.dataset.trange;syncRange(true);drawTrend(true);drawPS(true)}));
 document.querySelectorAll('[data-pview]').forEach(b=>b.addEventListener('click',()=>{pview=b.dataset.pview;$('#pover').innerHTML=pview==='camp'?campLatest():psLatest();renderPSTrend()}));
 let psKey='';
+const PSUP_ALL=PSUP,PCAMP_ALL=PCAMP;
 function drawPS(force){
- const box=$('#psfig');if(!box)return;const W=box.clientWidth;if(!W)return;const key=W+pmode+pview;if(!force&&key===psKey)return;psKey=key;
- const t0=doy('01-25'),t1=doy('11-05'),C=[['var(--dpp)','var(--dpp-t)'],['var(--kmt)','var(--kmt-t)'],['var(--tpp)','var(--tpp-t)']];
+ const box=$('#psfig');if(!box)return;const W=box.clientWidth;if(!W)return;const key=W+pmode+pview+trange;if(!force&&key===psKey)return;psKey=key;
+ const W0=winOf([...PSUP_ALL.filter(p=>!p.pool).map(psMid),...PCAMP_ALL.map(psMid)]),t1=Math.max(doy('11-13'),W0.t1),t0=Math.max(doy('01-25'),W0.t0),PSUP=PSUP_ALL.filter(p=>p.pool||psMid(p)>=t0),PCAMP=PCAMP_ALL.filter(p=>psMid(p)>=t0),C=[['var(--dpp)','var(--dpp-t)'],['var(--kmt)','var(--kmt-t)'],['var(--tpp)','var(--tpp-t)']];
+ syncRange(W0.long);
  const tip=hits=>hitsCard(hits,{title:p=>PS_ORG[p.k].s,sub:p=>`調查 ${p.d}`,fmt:(p,v)=>psf(p,v),foot:p=>tfoot(p,p.sec?'數字取自報導，原始報告待核':'')});
  if(pview==='camp'&&pmode==='avg'){
   box.innerHTML=`<div class="fig one"><svg aria-label="藍綠陣營合併檢視"></svg></div>`;
@@ -2539,8 +2561,8 @@ const PISTEP=()=>innerWidth<640?10:25;let pilim=PISTEP();
 function allPolls(){
  const out=[],eOpen=!inBlackout()||preview,f1=(p,v)=>p.int?v:v.toFixed(1);
  APP.forEach(p=>out.push({t:'施政滿意度',sc:'全國',who:ORG[p.k],d:p.dr?p.dr:(p.est?'約 ':'')+fmtD(p.d)+(p.est?'（推估）':''),sort:doy(p.d),res:[p.sat?`滿意 ${f1(p,p.sat[0])}%・不滿意 ${f1(p,p.sat[1])}%`:'',p.trust?`信任 ${f1(p,p.trust[0])}%・不信任 ${f1(p,p.trust[1])}%`:''].filter(Boolean).join('<br>'),fl:p.est?['日期推估']:[],url:p.url||'#approval'}));
- PSUP.forEach(p=>out.push({t:'政黨支持度',sc:'全國',who:PS_ORG[p.k].n,d:p.d,sort:doy(p.d.split('–')[1]),res:PPARTY.map(([n],i)=>`${n} ${psf(p,p.v[i])}%`).join('・'),fl:p.sec?['待核']:p.pool?['半年合併']:[],url:p.url}));
- try{ISSUES.forEach(x=>{const f=v=>x.int?String(v):(+v).toFixed(1),res=x.v&&x.lab?`${x.lab[0]} ${f(x.v[0])}%・${x.lab[1]} ${f(x.v[2])}%`:x.rows?`${x.rows[0][0]}：${f(x.rows[0][1])}% / ${f(x.rows[0][3])}%`:x.multi?`最多：${x.multi[0][0]} ${x.multi[0][1]}%`:'',m=/(\d+)\/(\d+)(?!.*\d+\/\d+)/.exec(x.d);out.push({t:'議題',sc:x.tp,who:(x.org||IS_ORG[x.k]),d:x.d,sort:m?doy(m[1]+'-'+m[2]):-1,res:`<a href="#p/${iid(x)}">${x.t.split('：')[0]}</a><br>${res}`,fl:[x.sec?'待核':'',x.pc?'陣營委託':''].filter(Boolean),url:x.url})})}catch(e){}
+ PSUP.forEach(p=>out.push({t:'政黨支持度',sc:'全國',who:PS_ORG[p.k].n,d:p.d,sort:spanEnd(p.d),res:PPARTY.map(([n],i)=>`${n} ${psf(p,p.v[i])}%`).join('・'),fl:p.sec?['待核']:p.pool?['半年合併']:[],url:p.url}));
+ try{ISSUES.forEach(x=>{const f=v=>x.int?String(v):(+v).toFixed(1),res=x.v&&x.lab?`${x.lab[0]} ${f(x.v[0])}%・${x.lab[1]} ${f(x.v[2])}%`:x.rows?`${x.rows[0][0]}：${f(x.rows[0][1])}% / ${f(x.rows[0][3])}%`:x.multi?`最多：${x.multi[0][0]} ${x.multi[0][1]}%`:'',m=/(\d+)\/(\d+)(?!.*\d+\/\d+)/.exec(x.d),iy=+((String(x.d).match(/20\d\d/g)||[]).pop()||BASEY);out.push({t:'議題',sc:x.tp,who:(x.org||IS_ORG[x.k]),d:x.d,sort:m?doy(m[1]+'-'+m[2],iy):-1,res:`<a href="#p/${iid(x)}">${x.t.split('：')[0]}</a><br>${res}`,fl:[x.sec?'待核':'',x.pc?'陣營委託':''].filter(Boolean),url:x.url})})}catch(e){}
  if(eOpen)RACES.forEach(r=>r.polls.forEach(p=>{const f=v=>p.int?v:v.toFixed(p.dec||1);out.push({t:'選舉',sc:r.name+'長',who:p.who,d:p.d||p.pub||'未載明',sort:p.d?doy(p.d.split('–')[1]):-1,res:`${r.c[0][0]} ${f(p.v[0])}%・${r.c[1][0]} ${f(p.v[1])}%`,fl:[p.sec?'待核':'',p.pc?'陣營委託':'',p.m==='網路問卷'?'網路問卷':'',p.d?'':'日期未載明'].filter(Boolean),url:p.url})}));
  return out.sort((a,b)=>b.sort-a.sort);
 }
@@ -2600,6 +2622,7 @@ renderTrust();
 
 /* ---------- 更新與更正紀錄 ---------- */
 const LOG=[
+ {d:'2026/12/08',k:'網站',t:'開票結果',x:'開票結果頁標題改為一句話總結（各黨席次與換黨縣市數），拿掉和下方表格重複的總結列；各分頁的搜尋標題與說明改用常見搜尋用語，施政與政黨頁標題會標出最新月份。'},
  {d:'2026/12/07',k:'網站',t:'全站',x:'大數字（首頁統計、各家最新一期、信任帶等）改為直接顯示，不再從 0 往上跳；選舉頁的封關內部預覽警語預設隱藏，只在封關期間顯示。'},
  {d:'2026/12/06',k:'補齊',t:'施政滿意度、政黨支持度、議題民調',x:'新增美麗島電子報 11 月國政民調（11/30–12/2）：總統滿意度與信任度、閣揆滿意度、政黨喜好度、政黨傾向（取自民視報導轉述的附表樣本數，待核），以及立法院表現、九合一選舉結果、鄭麗文去留、台中敗選責任 4 題；新增台灣民心調查 11 月（11/30–12/2）：總統滿意度與信任度、閣揆滿意度、政黨傾向與藍綠陣營、政黨好感度，以及縣市長選舉結果對 2028 大選的影響、民調蓋牌、發布民調應公布完整問卷 3 題。同題比較「立法院表現」加入美麗島 11 月。'},
  {d:'2026/12/02',k:'網站',t:'選前民調',x:'六都民調走勢圖改版：同一家機構的歷次結果連成細線（不同機構不相連），上方可選一家機構加粗；圖尾加上開票結果菱形；參考趨勢線改為可開關；封關期間改用斜紋。'},
@@ -2665,7 +2688,7 @@ const LOG=[
  {d:'2026/11/22',k:'網站',t:'議題、施政、政黨',x:'議題頁新增「同題比較」：鄭習會、統一與兩岸談判、九二共識、國防預算與軍購、台美關稅、立法院表現、核能、普發現金、美國與川普等 9 組，把不同機構的問法與結果並排。施政滿意度與政黨支持度的「全部民調」新增「只看某機構」篩選。'},
  {d:'2026/11/21',k:'網站',t:'選舉民調',x:'「近期摘要」改成三張同高的卡片：封關前 30 天的份數與機構數、兩位候選人各自領先幾份（政黨色大數字與比例條，並註明幾份在誤差內）、支持度範圍（色帶為最低到最高，圓點為最新一份）。封關前 30 天沒有民調的縣市，改看全年。'},
  {d:'2026/11/21',k:'網站',t:'全站',x:'加入小動畫：月份、分區、縣市切換時黃色選取膠囊滑到新位置；單份民調展開與收起改為平順長出；施政與政黨走勢圖切換時，點與線移到新位置；換頁淡入；複製連結有打勾回饋；大數字捲進畫面時從 0 跳到正確數字（最後一格一定是原始數字）；百格圖由左上往右下波浪亮起；頁首插畫星光閃爍、首頁卡片輕微漂浮。系統設為「減少動態效果」時一律不播。'},
- {d:'2026/11/21',k:'補齊',t:'施政滿意度',x:'補上台灣勵志協會 1 月調查（1/7–1/11，政府施政滿意 55.9%、不滿意 42.7%），數字取自協會官網新聞稿。另重查待核與缺口：TVBS 今年全國施政調查只找到 5 月與 9 月；鏡新聞、中時、遠見、ETtoday 今年沒有找到全國施政或政黨支持度調查；台灣民心 8–10 月政黨傾向的原始報告仍未上網，維持待核。'},
+ {d:'2026/11/21',k:'補齊',t:'施政滿意度',x:'補上台灣勵志協會 1 月調查（1/7–1/11，政府施政滿意 55.9%、不滿意 42.7%），數字取自協會官網新聞稿。另重查待核與缺口：TVBS 2026 年全國施政調查只找到 5 月與 9 月；鏡新聞、中時、遠見、ETtoday 今年沒有找到全國施政或政黨支持度調查；台灣民心 8–10 月政黨傾向的原始報告仍未上網，維持待核。'},
  {d:'2026/11/20',k:'網站',t:'全站',x:'配色加入可可棕與奶茶沙色底，「滿意／贊成」改為茄紫；施政、政黨、選舉的單份民調展開區改成圖在上、方法說明在下；政黨支持度長條把「中立或未表態」與「其他政黨或其他回答」拆成兩段，數字與圖例一致；「不滿意」紅色略加深、民眾黨文字色加深，讓長條內白字與淺底文字達到無障礙對比，手機上的來源與固定連結放大可點範圍；全站字級由 20 種收斂為 12、13、14、16、18、22、32、44 八級；間距改用 4 的倍數（4–64），響應式斷點收斂為 640、860、1180、1380 四個。'},
  {d:'2026/11/20',k:'網站',t:'全站',x:'議題民調的單題改用百格圖（每格 1%）；選舉頁新增「六都一覽」，六格同刻度顯示各份民調的差距；施政滿意度走勢圖自動標出「今年最高」與「轉為滿意居多」等轉折點。'},
  {d:'2026/11/20',k:'方法',t:'全站',x:'揭露完整度由 4 項擴充為 10 項（調查單位、委託與經費、調查期間、母體、抽樣方法、樣本數、抽樣誤差、加權方式、題目原文、完整結果），132 份選舉、施政、政黨民調逐份回到原始出處核對；方法頁新增各機構平均。'},
@@ -2697,8 +2720,8 @@ function renderWeek(){const box=$('#hweek');if(!box)return;const D=s=>Date.UTC(.
 function renderLog(){renderWeek();$('#hlog').innerHTML=LOG.filter(L=>L.k==='補齊'||L.k==='更正').slice(0,4).map(logLi).join('');$('#loglist').innerHTML=LOG.map(logLi).join('')}
 function renderNew(){
  const it=[];
- APP.forEach(p=>{const v=p.sat||p.trust,l=p.sat?['滿意','不滿意']:['信任','不信任'],f=x=>p.int?x:x.toFixed(1);const e=p.dr?p.dr.split('–').pop():p.d;it.push({t:doy(e),tp:'施政',who:ORG[p.k]+' '+p.lab,val:`${l[0]} <b style="color:#5A3279">${f(v[0])}</b>・${l[1]} <b style="color:#c23b33">${f(v[1])}</b>`,d:'調查至 '+e.replace('-','/').replace(/(^|\/)0/g,'$1'),id:aid(p)})});
- PSUP.filter(p=>!p.pool).forEach(p=>it.push({t:doy(p.d.split('–')[1]),tp:'政黨',who:PS_ORG[p.k].s,val:PPARTY.map(([n,pt],i)=>`${n} <b style="color:${P[pt].t}">${psf(p,p.v[i])}</b>`).join('・'),d:'調查至 '+p.d.split('–')[1].replace(/(^|\/)0/g,'$1'),id:psid(p)}));
+ APP.forEach(p=>{const v=p.sat||p.trust,l=p.sat?['滿意','不滿意']:['信任','不信任'],f=x=>p.int?x:x.toFixed(1);const e=p.dr?p.dr.split('–').pop():p.d,eT=p.dr?spanEnd(p.dr):doy(p.d);it.push({t:eT,tp:'施政',who:ORG[p.k]+' '+p.lab,val:`${l[0]} <b style="color:#5A3279">${f(v[0])}</b>・${l[1]} <b style="color:#c23b33">${f(v[1])}</b>`,d:'調查至 '+fmtD(e),id:aid(p)})});
+ PSUP.filter(p=>!p.pool).forEach(p=>it.push({t:spanEnd(p.d),tp:'政黨',who:PS_ORG[p.k].s,val:PPARTY.map(([n,pt],i)=>`${n} <b style="color:${P[pt].t}">${psf(p,p.v[i])}</b>`).join('・'),d:'調查至 '+fmtD(p.d.split('–')[1]),id:psid(p)}));
  if(!inBlackout()||preview)RACES.forEach(r=>r.polls.filter(p=>p.d).forEach(p=>it.push({t:doy(p.d.split('–')[1]),tp:r.name,who:p.who.replace(/（.*$/,''),val:r.c.map(([n],i)=>n+' '+(p.int?p.v[i]:p.v[i].toFixed(p.dec||1))).join('・'),d:'調查至 '+p.d.split('–')[1].replace(/^0/,''),id:eid(r,p)})));
  it.sort((a,b)=>b.t-a.t);
  $('#hnew').innerHTML=it.slice(0,6).map(x=>`<li><a href="#p/${x.id}"><span class="tp">${x.tp}</span><span class="nw2"><b>${x.who}</b><span class="meta">${x.d}</span></span><span class="num nv">${x.val}</span></a></li>`).join('');
@@ -2711,27 +2734,30 @@ function getSiteStats(){
  const KN={mf:'美麗島',mf2:'美麗島',tw:'台灣民心',zm:'震傳媒',ud:'聯合報',tv:'TVBS',tvbs:'TVBS',tia:'台灣勵志協會',dpp:'民進黨民調中心',esc:'政大選研'};
  const ALIAS=[['美麗島','美麗島'],['台灣民心','台灣民心'],['戴立安','台灣民心'],['震傳媒','震傳媒'],['聯合報','聯合報'],['TVBS','TVBS'],['勵志','台灣勵志協會'],['民進黨民調','民進黨民調中心'],['政大','政大選研']];
  const norm=s=>{s=String(s||'');for(const [a,b] of ALIAS)if(s.includes(a))return b;return s.replace(/[（(].*$/,'').trim()};
- const pad=e=>{const m=/(\d{1,2})\/(\d{1,2})/.exec(e);return m?m[1].padStart(2,'0')+'/'+m[2].padStart(2,'0'):''};
- const ends=d=>String(d||'').split('及').map(x=>pad(x.split('–').pop())).filter(Boolean);
+ /* 調查結束日一律換成 'YYYY/MM/DD'：沒寫年份的視為 2026；起訖跨年（12/30–01/02）時迄日算隔年 */
+ const p2=n=>String(n).padStart(2,'0');
+ const ends=d=>String(d||'').split('及').map(x=>{const T=[...x.matchAll(/(?:(\d{4})[-/])?(\d{1,2})[-/](\d{1,2})/g)];if(!T.length)return '';
+  const A=T[0],B=T[T.length-1],ya=+A[1]||BASEY;let yb=+B[1]||ya;if(!B[1]&&T.length>1&&+B[2]<+A[2])yb=ya+1;return yb+'/'+p2(B[2])+'/'+p2(B[3])}).filter(Boolean);
  const keys=(org,d)=>ends(d).map(e=>org+'|'+e);
  let IS=[];try{IS=ISSUES}catch(e){}
  const nat=new Set(),seen=[];
  APP.forEach(p=>{keys(KN[p.k]||p.k,p.dr||p.d).forEach(k=>nat.add(k));seen.push(...ends(p.dr||p.d))});
  PSUP.filter(p=>!p.pool).forEach(p=>{keys(KN[p.k]||p.k,p.d).forEach(k=>nat.add(k));seen.push(...ends(p.d))});
  IS.forEach(p=>{keys(p.k?(KN[p.k]||p.k):norm(p.org),p.d).forEach(k=>nat.add(k));seen.push(...ends(p.d))});
- const nE=RACES.reduce((a,r)=>a+r.polls.length,0);RACES.forEach(r=>r.polls.forEach(p=>p.d&&seen.push(...ends(p.d))));
+ const nE=RACES.reduce((a,r)=>a+r.polls.length,0),byYear={};RACES.forEach(r=>r.polls.forEach(p=>{const e=p.d?ends(p.d):[];seen.push(...e);const y=(e.pop()||String(BASEY)).slice(0,4);byYear[y]=(byYear[y]||0)+1}));
+ nat.forEach(k=>{const y=k.split('|').pop().slice(0,4);byYear[y]=(byYear[y]||0)+1});
  const latest=seen.sort().pop()||'';
- return {sources:SOURCES.filter(x=>x.ok).length,nat:nat.size,election:nE,total:nat.size+nE,issueQ:IS.length,issueReady:IS.length>0,latest,asof:ASOF}}
-{const st=getSiteStats(),a=ASOF.slice(5);if(st.latest&&st.latest>a)console.warn(`ASOF（${ASOF}）比最新一份民調的調查日（${st.latest}）還早，請更新 ASOF。`)}
+ return {sources:SOURCES.filter(x=>x.ok).length,nat:nat.size,election:nE,total:nat.size+nE,issueQ:IS.length,issueReady:IS.length>0,latest,asof:ASOF,byYear}}
+{const st=getSiteStats(),a=ASOF.replace(/-/g,'/');if(st.latest&&st.latest>a)console.warn(`ASOF（${ASOF}）比最新一份民調的調查日（${st.latest}）還早，請更新 ASOF。`)}
 function renderHome(){
  if(typeof renderNew==='function'&&$('#hnew'))renderNew();
  const S=getSiteStats(),nE=S.election,lockedE=inBlackout()&&!preview;
- $('#hstats').innerHTML=[[S.sources,'個持續追蹤的民調來源'],[S.total,XS?'份民調（同一份調查只算一次；選舉民調封關中，11/28 16:00 後列入）':`份民調（同一份調查只算一次，含${lockedE?'封關中的':''}選舉民調 ${nE} 份）`],[4,'個主題：施政、政黨、選舉、議題'],[UPD,'資料最後整理日']].map(([b,t])=>`<div><b class="num">${b}</b><span>${t}</span></div>`).join('');
+ $('#hstats').innerHTML=[[S.sources,'個持續追蹤的民調來源'],[S.total,(XS?'份民調（同一份調查只算一次；選舉民調封關中，11/28 16:00 後列入）':`份民調（同一份調查只算一次，含${lockedE?'封關中的':''}選舉民調 ${nE} 份）`)+(Object.keys(S.byYear).length>1?`；${Object.keys(S.byYear).sort().map(y=>`${y} 年 ${S.byYear[y]} 份`).join('、')}`:'')],[4,'個主題：施政、政黨、選舉、議題'],[UPD,'資料最後整理日']].map(([b,t])=>`<div><b class="num">${b}</b><span>${t}</span></div>`).join('');
  const SH={mf:'美麗島',mf2:'美麗島',tw:'台灣民心',zm:'震傳媒'},mon=L=>(/(\d+) ?月/.exec(L.who)||[])[1];
  const appR=LATEST.map(L=>{const v=L.sat,r=Math.max(0,100-v[0]-v[1]);return `<div class="dr"><span class="dn">${SH[L.k]} ${mon(L)}月</span><span class="mb"><i style="flex:${v[0]};background:var(--pos)"></i><i style="flex:${r};background:#e6e9ee"></i><i style="flex:${v[1]};background:var(--neg)"></i></span><span class="dv num"><b style="color:#5A3279">${v[0].toFixed(1)}</b>　<b style="color:#c23b33">${v[1].toFixed(1)}</b></span></div>`}).join('');
  const allPos=LATEST.every(L=>L.sat[0]>L.sat[1]);
  const pl=['mf2','tw','zm'].map(psLast);
- const psR=pl.map(p=>{const r=Math.max(0,100-p.v[0]-p.v[1]-p.v[2]);return `<div class="dr"><span class="dn">${SH[p.k]} ${psMon(p)}月</span><span class="mb"><i style="flex:${p.v[0]};background:var(--dpp)"></i><i style="flex:${p.v[1]};background:var(--kmt)"></i><i style="flex:${p.v[2]};background:var(--tpp)"></i><i style="flex:${r};background:#e6e9ee"></i></span><span class="dv num"><b style="color:var(--dpp-t)">${p.v[0].toFixed(1)}</b> <b style="color:var(--kmt-t)">${p.v[1].toFixed(1)}</b> <b style="color:var(--tpp-t)">${p.v[2].toFixed(1)}</b></span></div>`}).join('');
+ const psR=pl.map(p=>{const r=Math.max(0,100-p.v[0]-p.v[1]-p.v[2]);return `<div class="dr"><span class="dn">${SH[p.k]} ${psMon(p)%100}月</span><span class="mb"><i style="flex:${p.v[0]};background:var(--dpp)"></i><i style="flex:${p.v[1]};background:var(--kmt)"></i><i style="flex:${p.v[2]};background:var(--tpp)"></i><i style="flex:${r};background:#e6e9ee"></i></span><span class="dv num"><b style="color:var(--dpp-t)">${p.v[0].toFixed(1)}</b> <b style="color:var(--kmt-t)">${p.v[1].toFixed(1)}</b> <b style="color:var(--tpp-t)">${p.v[2].toFixed(1)}</b></span></div>`}).join('');
  const dppTop=pl.every(p=>p.v[0]>p.v[1]&&p.v[0]>p.v[2]),eOpen=!inBlackout()||preview;
  $('#doors').innerHTML=`<a class="door" href="#approval"><span class="dk">施政滿意度</span><h3>${allPos?'<span class="nw">三家最新一期，</span><wbr><span class="nw">對賴清德執政滿意的</span><wbr><span class="nw">都多於不滿意</span>':'三家最新一期的賴清德執政滿意度'}</h3>${appR}<span class="meta">左紫為滿意、右紅為不滿意（%）</span><span class="go">看各家走勢</span></a>
  <a class="door" href="#party"><span class="dk">政黨支持度</span><h3>${dppTop?'<span class="nw">三家最新一期，</span><wbr><span class="nw">民進黨支持度都排第一</span>':'三家最新一期的政黨支持度'}</h3>${psR}<span class="meta">依序為民進黨、國民黨、民眾黨（%）</span><span class="go">看逐月變化</span></a>
@@ -3009,8 +3035,8 @@ function renderRes(){const box=$('#resband');if(!box)return;const E=ELEC26,M=E.m
  const now=cnt(M,m=>m.w[1]),was=cnt(M,m=>m.y22[1]),nD=M.filter(done).length,nC=M.filter(m=>chg(m)[0]==='chg').length,pend=M.filter(m=>!done(m));
  const keys=[...new Set([...Object.keys(now),...Object.keys(was)])].sort((a,b)=>(now[b]||0)-(now[a]||0)||(was[b]||0)-(was[a]||0));
  const big=['KMT','DPP'],mv=k=>`${pn(k)} ${was[k]||0} → ${now[k]||0} 席`,oth=keys.filter(k=>!big.includes(k)&&(now[k]||0)!==(was[k]||0));
- $('#resh1').innerHTML=`<span class="nw">縣市長和 2022 比：</span><wbr>${big.map((k,i)=>`<span class="nw">${mv(k)}${i?'':'、'}</span>`).join('<wbr>')}`;
- $('#reslede').innerHTML=`${oth.length?oth.map(mv).join('、')+'。':''}數字與當選標示來自${E.src}（${E.upd}）；正式當選名單以中選會公告為準。`;
+ {const KN=[...big].filter(k=>now[k]).sort((a,b)=>now[b]-now[a]);$('#resh1').innerHTML=`<span class="nw">2026 九合一開票結果：</span><wbr>${KN.map((k,i,A)=>`<span class="nw">${pn(k)} ${now[k]} 席${i<A.length-1?'、':'，'}</span>`).join('<wbr>')}<wbr><span class="nw">${nC} 個縣市換黨執政</span>`}
+ $('#reslede').innerHTML=`數字與當選標示來自${E.src}（${E.upd}）；正式當選名單以中選會公告為準。`;
  const tag=m=>{const [c,t]=chg(m);return `<span class="rtag ${c}">${t}</span>`},prog=m=>done(m)?`<span class="rtag done">開票完成</span>`:`<span class="rtag prog">開票中 ${m.st[0]}／${m.st[1]} 所</span>`;
  const six=M.filter(m=>m.id),rest=M.filter(m=>!m.id);
  /* 22 縣市磚：顏色＝得票最高者政黨，空心＝開票中，「換」＝和 2022 比換黨執政 */
@@ -3077,8 +3103,7 @@ function renderRes(){const box=$('#resband');if(!box)return;const E=ELEC26,M=E.m
  window.__resPaint=paintRes;
  const wins=REG.flatMap(r=>r[1]).map(c=>csInfo(c).win).filter(Boolean),wcnt={};wins.forEach(k=>wcnt[k]=(wcnt[k]||0)+1);const csHead=`22 縣市議會：${wins.length} 個有政黨單獨過半${wins.length?`（${Object.entries(wcnt).sort((a,b)=>b[1]-a[1]).map(([k,n])=>pn(k)+' '+n).join('、')}）`:''}，${22-wins.length} 個沒有`;
  const chg26=rsort(M.map(m=>m.c)).filter(c=>isChg('2026',c)),cnt26={};M.forEach(m=>{cnt26[m.w[1]]=(cnt26[m.w[1]]||0)+1});
- box.innerHTML=`<h3 class="rsumh">22 縣市長：${KO.filter(k=>cnt26[k]).map((k,i,A)=>`<span class="nw">${pn(k)} <span class="mark num">${cnt26[k]}</span> 席${i<A.length-1?'、':'；'}</span>`).join('<wbr>')}<wbr><span class="nw">和 2022 比，<span class="mark num">${chg26.length}</span> 個縣市換黨執政</span></h3><p class="meta">換黨執政：${chg26.join('、')}</p>
- <h2>縣市長版圖</h2>
+ box.innerHTML=` <h2>縣市長版圖</h2>
  <div class="rmap"><div class="rmapc"><div class="seg rys" role="group" aria-label="選擇年份">${['2026','2022','2018','2014'].map(y=>`<button type="button" data-resy="${y}" aria-pressed="${y===resY}">${y}</button>`).join('')}</div>${twSVG()}<div class="alg" id="rmlg"></div></div>
  <div id="rmside"></div></div>
  <h3 class="rh">22 縣市當選人</h3><div class="rreg">${byReg(M,(n,it)=>`<div class="rrg"><span class="rrn">${n}</span><div class="rtiles">${it.map(tile).join('')}</div></div>`)}</div><div class="alg" style="margin-top:8px"><span>上緣色帶＝當選人的政黨</span><span><i class="rchg" style="position:static;display:inline-flex;width:auto;height:auto;padding:0 4px;margin-right:4px">換</i>和 2022 比換黨執政</span></div>

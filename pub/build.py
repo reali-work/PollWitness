@@ -16,35 +16,35 @@ BRAND = '民意目擊者 PollWitness'
 # key：路由鍵（同 #hash）；view：預設顯示的 section[data-view]；sub：2026 九合一第三層
 PAGES = [
     dict(key='', view='home',
-         title='民意目擊者 PollWitness｜台灣公開民調整理',
-         desc='民意目擊者整理台灣公開民調：施政滿意度、政黨支持度、選舉與議題民調。每個數字都追回原始出處，各家分開呈現，不混成平均。'),
+         title='民意目擊者｜台灣最新民調整理：總統滿意度、政黨支持度、選舉民調',
+         desc='台灣公開民調一次看：賴清德施政滿意度、政黨支持度、選舉與議題民調，各家民調機構最新數字與走勢，每個數字都追回原始出處，各家分開呈現、不混成平均。'),
     dict(key='approval', view='approval',
-         title=f'總統施政滿意度：各家民調走勢｜{BRAND}',
-         desc='賴清德總統施政滿意度與信任度，各家民調機構每月數字、走勢與調查方法並列，每一筆都附原始出處。'),
+         title='賴清德施政滿意度民調：{APPM}各家最新數字與走勢｜民意目擊者',
+         desc='賴清德總統施政滿意度與信任度民調：美麗島電子報、台灣民心調查、震傳媒等各家{APPM}最新數字、歷月走勢與閣揆卓榮泰滿意度，附調查方法與原始出處。'),
     dict(key='party', view='party',
-         title=f'政黨支持度：各家民調走勢｜{BRAND}',
-         desc='民進黨、國民黨、民眾黨的支持度與藍綠陣營，各家民調機構分開呈現，附題目、樣本與原始出處。'),
+         title='政黨支持度民調：{PSM}民進黨、國民黨、民眾黨最新數字與好感度｜民意目擊者',
+         desc='民進黨、國民黨、民眾黨政黨支持度與好感度民調：各家{PSM}最新數字、藍綠陣營走勢，附題目、樣本與原始出處，各家分開呈現。'),
     dict(key='election', view='election',
-         title=f'選舉民調總覽：2026 九合一與 2028 大選｜{BRAND}',
-         desc='2026 九合一六都市長與 2028 總統、立委、不分區政黨票的公開民調整理，依場次切換，各家數字與方法分開呈現。'),
+         title='選舉民調總覽：2026 九合一結果、2028 總統與立委民調｜民意目擊者',
+         desc='2026 九合一開票結果、六都市長選前民調與準確度檢驗，以及 2028 總統、立委、不分區政黨票的公開民調整理。'),
     dict(key='election/2026/results', view='election', sub='results',
-         title=f'2026 九合一開票結果：22 縣市長版圖與議會席次｜{BRAND}',
-         desc='2026 九合一 22 縣市長得票最高者、和 2022 相比哪些縣市換黨執政，以及縣市議員各黨席次與六都議會是否過半；數字來自中選會計票網站。'),
+         title='2026 九合一開票結果：22 縣市長當選名單、得票率與議員席次｜民意目擊者',
+         desc='2026 九合一縣市長選舉開票結果：22 縣市長當選人與得票率、和 2022 比哪些縣市換黨執政、縣市議員各黨席次與議會過半情形；數字來自中選會。'),
     dict(key='election/2026/polls', view='election', sub='polls',
-         title=f'2026 六都市長選前民調對照｜{BRAND}',
-         desc='台北、新北、桃園、台中、台南、高雄六都市長選前公開民調：各家最新一期、兩人差距走勢與全部民調，附調查方法與原始出處。'),
+         title='2026 六都市長民調：台北、新北、桃園、台中、台南、高雄選前整理｜民意目擊者',
+         desc='2026 六都市長選前民調整理：台北、新北、桃園、台中、台南、高雄各家民調數字、兩人差距走勢與開票結果對照，附調查方法與原始出處。'),
     dict(key='election/2026/audit', view='election', sub='audit',
-         title=f'2026 六都選後開票檢驗：各家民調和開票差多少｜{BRAND}',
-         desc='把 2026 六都市長開票結果和選前各家民調對照：哪些城市民調大致抓對、哪一家最接近開票、平均差幾個百分點。'),
+         title='2026 六都民調準不準？各家民調與開票結果比較｜民意目擊者',
+         desc='2026 六都市長選舉，各家民調和開票結果差多少：哪一家最接近開票、哪些民調猜錯當選人、平均差幾個百分點。'),
     dict(key='issues', view='issues',
-         title=f'議題民調：國防、兩岸、能源、經濟與社會｜{BRAND}',
-         desc='台灣全國性議題民調整理，附題目原文、委託與執行單位；同一議題不同機構、不同問法並列比較。'),
+         title='議題民調整理：國防、兩岸、能源、經濟民生最新民調｜民意目擊者',
+         desc='台灣全國性議題民調整理：國防、兩岸、能源、經濟民生、司法與社會議題，附題目原文、委託與執行單位，同一議題不同機構、不同問法並列比較。'),
     dict(key='sources', view='sources',
-         title=f'追蹤來源：各家民調機構｜{BRAND}',
-         desc='民意目擊者持續追蹤的民調機構：調查頻率、委託與執行單位、訪問方式，以及去哪裡找原始報告。'),
+         title='台灣民調機構一覽：美麗島、台灣民心、TVBS、震傳媒的調查方法與出處｜民意目擊者',
+         desc='台灣主要民調機構一覽：美麗島電子報、台灣民心調查、TVBS、震傳媒、聯合報等的調查頻率、委託與執行單位、訪問方式，以及原始報告在哪裡。'),
     dict(key='about', view='about',
-         title=f'揭露聲明與方法｜{BRAND}',
-         desc='民意目擊者的收錄規則、方法揭露、計算方式、常見問題與更正紀錄；經營者與政治中立聲明。'),
+         title='民調怎麼看？收錄規則、揭露方法與常見問題｜民意目擊者',
+         desc='民調怎麼看才不會被誤導：民意目擊者的收錄規則、十項方法揭露、計算方式、讀民調常見問題與更正紀錄，以及政治中立聲明。'),
 ]
 
 
@@ -204,6 +204,35 @@ def build_page(src, page, titles, asof_iso):
     return s
 
 
+def latest_month(src, const, asof):
+    """找出某個資料陣列裡調查日期最新的一筆，回傳它的月份標籤（例：「11 月」）；年份依 ASOF 推算。"""
+    i = src.find(f'const {const}=[')
+    if i < 0:
+        return ''
+    blk = src[i:src.find('\n];', i)]
+    ay, am, ad = asof
+    best = None
+    for o in re.findall(r'\{[^{}]*\}', blk):
+        lm = re.search(r"lab:'(\d{1,2}) 月", o) or re.search(r"\bmo:(\d{1,2})\b", o)
+        dm = re.search(r"\bd:'([^']+)'", o)
+        if not dm:
+            continue
+        if not lm:
+            lm = re.match(r"(\d{1,2})", dm.group(1))
+        end = re.split('[–-]', dm.group(1).replace('/', '-'))
+        try:
+            mm, dd = (int(end[-2]), int(end[-1])) if len(end) >= 2 else (None, None)
+        except ValueError:
+            continue
+        if not mm:
+            continue
+        yy = ay if (mm, dd) <= (am, ad) else ay - 1
+        key = (yy, mm, dd)
+        if best is None or key > best[0]:
+            best = (key, lm.group(1))
+    return f'{int(best[1])} 月' if best else ''
+
+
 def main():
     if not os.path.exists(SRC):
         sys.exit(f'找不到母版：{SRC}')
@@ -214,6 +243,12 @@ def main():
     lastmod = f'{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}'
     if 'const ESTRIP' in src:
         print('注意：母版含 const ESTRIP（封關期間公開版）', file=sys.stderr)
+    asof = (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    fill = {'APPM': latest_month(src, 'APP', asof), 'PSM': latest_month(src, 'PSUP', asof)}
+    for p in PAGES:
+        for k in ('title', 'desc'):
+            for a, b in fill.items():
+                p[k] = p[k].replace('{' + a + '}', b)
     titles = {p['key']: p['title'] for p in PAGES}
     made = []
     for page in PAGES:
