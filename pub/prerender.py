@@ -28,6 +28,13 @@ def serve():
 
 CLEAN_JS = r"""(view)=>{
   const sec=document.querySelector('section[data-view="'+view+'"]');
+  /* 本頁中讀者看不見的部分（同一區塊裡其他子頁的內容、封關浮水印等）包進 <template data-pw>：
+     不跑程式的爬蟲讀不到，頁面程式啟動時先還原，畫面與互動不變 */
+  const hid=e=>e.hidden||getComputedStyle(e).display==='none';
+  const skip=e=>e.namespaceURI!=='http://www.w3.org/1999/xhtml'||/^(OPTION|SCRIPT|TEMPLATE|TD|TH|TR|THEAD|TBODY|LI)$/.test(e.tagName);
+  const outer=[...sec.querySelectorAll('*')].filter(e=>!skip(e)&&hid(e)&&e.textContent.trim()&&!(e.parentElement.closest('[hidden]')&&e.parentElement.closest('[hidden]')!==e&&sec.contains(e.parentElement.closest('[hidden]'))));
+  const top=outer.filter(e=>!outer.some(o=>o!==e&&o.contains(e)));
+  top.forEach(e=>{const t=document.createElement('template');t.setAttribute('data-pw','');e.replaceWith(t);t.content.appendChild(e)});
   const c=sec.cloneNode(true);
   c.querySelectorAll('[data-cu]').forEach(e=>{e.removeAttribute('data-cu');e.style.minWidth=''});
   c.querySelectorAll('[style=""]').forEach(e=>e.removeAttribute('style'));

@@ -1331,8 +1331,8 @@ if(GA_ON){const g=document.createElement('script');g.async=true;g.src='https://w
 <div class="tip" id="tip"></div>
 
 <script>
-/* 公開版各分頁只把自己的區塊放在 HTML 裡，其他區塊包在 <template data-pw>；程式開始前先還原，讓渲染照舊 */
-document.querySelectorAll('section[data-view]>template[data-pw]').forEach(t=>t.replaceWith(t.content));
+/* 公開版各分頁只把自己的區塊放在 HTML 裡，其他區塊與本頁中看不見的部分包在 <template data-pw>；程式開始前先還原，讓渲染照舊 */
+document.querySelectorAll('template[data-pw]').forEach(t=>t.replaceWith(t.content));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* 展開區：高度與內容分開動 */
 function edToggle(row,on){if(!row)return;const td=row.firstElementChild;if(!td)return;
